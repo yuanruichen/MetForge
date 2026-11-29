@@ -1,16 +1,33 @@
 ---
 name: metforge-analysis
-description: Reproduce published atmospheric-science analysis methods or make small, documented adaptations for climate indices, meteorological diagnostics, trends, filters, EOF/PCA, regression, correlation, composites, bootstrap, and significance tests. Verify method provenance before computation; search the literature if needed, and stop with a blocker if no applicable method is established. Prefer validated implementations after selecting the method. Not for diagnosing numerical-model failures; use metforge-model-diagnose.
+description: Reproduce published atmospheric-science analysis methods or make small, documented adaptations for climate indices, meteorological diagnostics, trends, filters, EOF/PCA, regression, correlation, composites, bootstrap, and significance tests. Verify method provenance before computation; search the literature if needed, and stop with a blocker if no applicable method is established. Prefer validated implementations after selecting the method. For open scientific exploration, review decision-relevant evidence before advancing a claim or changing direction. Not for diagnosing numerical-model failures; use metforge-model-diagnose.
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.10.28"
+  version: "2026.11.29"
   tags: "atmospheric-science, climate-science, scientific-computing, metpy, xarray, statistics"
 ---
 
 # MetForge Analysis
 
 Turn atmospheric data into a traceable, literature-grounded scientific diagnostic. Make the published method, its applicability, any minor adaptations, sampling assumptions, units, execution mode, and validation visible.
+
+## Fixed execution or open exploration
+
+- **Fixed execution:** Run the specified diagnostic or rerun through validation.
+  Do not add a preliminary scientific review to a fixed task unless requested.
+- **Open exploration:** Recover the current question, scope and researcher
+  decisions from the supplied context or project files. Before running the
+  smallest decision-relevant batch, name the alternatives, expected signatures,
+  and what different or inconclusive outcomes would mean for the next action.
+  If an unresolved choice changes the scientific target, ask one focused
+  question rather than inventing a criterion. Routine validation and troubleshooting
+  within scope do not require another decision.
+- Read [scientific-review.md](references/scientific-review.md) for the first
+  decision-relevant result batch or when the researcher requests a review.
+  Use review before turning exploratory output into a scientific conclusion
+  or pursuing a new direction. Do not infer permission for an unapproved branch
+  from a recommendation. This is separate from method provenance.
 
 ## Published-method gate
 
@@ -64,7 +81,7 @@ template). Pass the stage report, final figure/table manifests, exact methods
 and sampling, numerical findings, counterexamples, uncertainty and next test.
 Keep slide claims within the verified analysis; the deck adds no new evidence.
 
-This handoff occurs at a results milestone, not after every compute call. Honor
+This handoff occurs at an accepted results milestone, not after every compute call or preliminary review. Resolve or explicitly surface material review issues first. Honor
 the user's opt-out, pause, narrower task or requested output format. A blocked
 method or unfinished stage does not trigger a completed-results deck. If
 `metforge-ppt` is unavailable, report that limitation and return the evidence

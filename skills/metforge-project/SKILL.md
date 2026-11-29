@@ -4,7 +4,7 @@ description: Develop and maintain concise research-project documents through an 
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.10.26"
+  version: "2026.11.29"
   tags: "atmospheric-science, research-planning, hypotheses, scientific-evidence, research-log"
 ---
 
@@ -52,6 +52,22 @@ doc/core/research/<projname>/
 Use [assets/proj-template.md](assets/proj-template.md) for a short current snapshot: question, background, current hypotheses/status, technical route, plan/acceptance, current evidence, next actions, and necessary sources. Aim for a few minutes of reading; move execution detail to linked records rather than deleting scientific reasoning.
 
 Use [assets/log-template.md](assets/log-template.md) for dated, uniquely identified entries. Record the basis, direct observations, interpretation/uncertainty, decision, and next action separately. Initialization is a documentation event with **no new experimental evidence** unless actual results were provided.
+
+## Steering an open exploration
+
+For the current round, state the core question and what is out of scope, the
+smallest comparison that could distinguish the active alternatives, and what
+supporting, contrary, and inconclusive outcomes would imply for the next step.
+Keep these criteria prospective. Prefer a test that can change the decision over
+a longer list of diagnostics. Where the user has approved a conditional branch,
+record its trigger; ask only about choices that materially change the direction.
+
+If a preliminary review is run, link its read-only brief in the log, naming
+the evidence and any material disagreement. Keep the reviewer's recommendation
+separate from the researcher's decision. Record the status as provisional or
+pending when a decision has not been made. Preserve existing project structure;
+add only the relevant fields on update. This skill does not require a separate
+reviewer or another installed skill to develop a plan.
 
 ## Updating from evidence
 

@@ -61,6 +61,27 @@ At a coherent, validated analysis milestone, `metforge-analysis` hands the stage
 
 `metforge-ppt` uses a locally registered academic template, a concise research-talk style profile, and tested OOXML template/integrity helpers. User-supplied templates remain private and are not distributed in this public repository. Register a local default with `python skills/metforge-ppt/scripts/template_path.py --register /path/to/template.potx`; it is stored outside managed skill folders and survives updates. It favors one finding per slide, large scientific evidence, short interpretation, source/method captions, and a clear established/unresolved ending. A user-supplied template takes precedence. Deliverables include editable PPTX, available preview, notes and reproducible sources. Renderer and font limitations are disclosed.
 
+## Fixed execution and scientific exploration
+
+A fixed request (for example, rerunning an agreed composite without changing
+its definition) runs through validation without a review checkpoint. For open
+exploration, record one test that could change the research decision. After the
+first relevant evidence batch, use [preliminary scientific review](skills/metforge-analysis/references/scientific-review.md)
+to challenge inference and surface the smallest next decision. Use an independent
+review context when available; otherwise label it a same-session self-check.
+
+- Fixed: “Use `$metforge-analysis` to rerun the documented composite unchanged
+  for these dates; verify sample counts and units.”
+- Exploratory: “Use `$metforge-project` to plan how to distinguish a rainfall
+  band's displacement from an intensity change. Run only the agreed comparison
+  with `$metforge-analysis`, then review what the evidence can distinguish.”
+
+Optional rule for a research repository's `AGENTS.md`:
+“For open scientific exploration, read the current question and agreed criteria
+before running diagnostics. Review decision-relevant evidence before advancing a
+claim or opening a new branch; keep scientific decisions with the researcher.
+Fixed diagnostics do not require preliminary review.”
+
 ## Research project documents
 
 `metforge-project` develops the scientific design through a short, adaptive interview. It separates literature, observations, hypotheses, and interpretation. Existing project notes are reused; unresolved choices remain visible until the researcher settles them.
