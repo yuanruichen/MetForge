@@ -8,7 +8,7 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.dates import AutoDateLocator, date2num
+from matplotlib.dates import MonthLocator, date2num
 from matplotlib.ticker import LogLocator, MultipleLocator
 
 SCRIPTS = Path(__file__).resolve().parents[3] / "skills" / "metforge-figure" / "scripts"
@@ -138,4 +138,21 @@ class PlotTemplateTests(unittest.TestCase):
         self.assertEqual(len(self.ax.collections[0].get_paths()), 2)
         format_cartesian_axes(self.ax)
         np.testing.assert_array_equal(self.ax.get_xlim(), date2num(dates[[0, -1]]))
-        self.assertIsInstance(self.ax.xaxis.get_minor_locator(), AutoDateLocator)
+
+    def test_daily_date_minor_ticks_do_not_overlap_major_ticks(self):
+        dates = np.arange("2001-01-01", "2001-01-11", dtype="datetime64[D]")
+        draw_series(self.ax, dates, np.arange(dates.size))
+        format_cartesian_axes(self.ax)
+
+        days = date2num(dates)
+        np.testing.assert_array_equal(self.ax.get_xticks(), days)
+        np.testing.assert_array_equal(self.ax.get_xticks(minor=True), days[:-1] + 0.5)
+
+    def test_date_minor_ticks_follow_unequal_months_after_view_change(self):
+        self.ax.xaxis.set_major_locator(MonthLocator())
+        self.ax.set_xlim(date2num(np.datetime64("2000-01-01")), date2num(np.datetime64("2000-04-01")))
+        format_cartesian_axes(self.ax)
+
+        self.ax.set_xlim(date2num(np.datetime64("2000-02-01")), date2num(np.datetime64("2000-05-01")))
+        midpoints = np.array(["2000-02-15T12", "2000-03-16T12", "2000-04-16T00"], dtype="datetime64[h]")
+        np.testing.assert_array_equal(self.ax.get_xticks(minor=True), date2num(midpoints))

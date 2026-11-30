@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from matplotlib.dates import AutoDateLocator, DateLocator
+from matplotlib.dates import DateLocator
 from matplotlib.ticker import (
     AutoMinorLocator, FixedLocator, LinearLocator, Locator, MaxNLocator,
     MultipleLocator, NullLocator,
@@ -39,6 +39,15 @@ def quantity_label(name, units):
     return f"{name.strip()} [{units.strip()}]"
 
 
+class _MajorMidpointLocator(Locator):
+    """Compute one minor tick per gap between the current major ticks."""
+
+    def __call__(self):
+        ticks = sorted(set(self.axis.get_majorticklocs()))
+        midpoints = [left + (right - left) / 2 for left, right in zip(ticks, ticks[1:])]
+        return self.raise_if_exceeds(midpoints)
+
+
 def _set_minor_locator(axis, spacing):
     if spacing is not None:
         locator = spacing if isinstance(spacing, Locator) else MultipleLocator(spacing)
@@ -48,11 +57,8 @@ def _set_minor_locator(axis, spacing):
         return
 
     major = axis.get_major_locator()
-    if isinstance(major, DateLocator):
-        axis.set_minor_locator(AutoDateLocator(tz=major.tz, minticks=8, maxticks=18))
-    elif isinstance(major, FixedLocator):
-        ticks = sorted(set(major()))
-        axis.set_minor_locator(FixedLocator([(a + b) / 2 for a, b in zip(ticks, ticks[1:])]))
+    if isinstance(major, (DateLocator, FixedLocator)):
+        axis.set_minor_locator(_MajorMidpointLocator())
     elif isinstance(major, (LinearLocator, MaxNLocator, MultipleLocator)):
         axis.set_minor_locator(AutoMinorLocator(2))
 

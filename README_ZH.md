@@ -15,7 +15,7 @@ MetForge 为大气科学研究提供可复用的 AI 技能，覆盖科学问题�
 ## Quick start
 
 ```bash
-git clone --branch phase-i-project https://github.com/yuanruichen/MetForge.git
+git clone https://github.com/yuanruichen/MetForge.git
 cd MetForge && bash scripts/install-codex-skills.sh
 # 在新 Codex 会话中输入「用 $metforge-project 帮我评估这组结果。」
 ```

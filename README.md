@@ -15,7 +15,7 @@ South Pacific rainbands reflect interactions across scales. In MetForge, researc
 ## Quick start
 
 ```bash
-git clone --branch phase-i-project https://github.com/yuanruichen/MetForge.git
+git clone https://github.com/yuanruichen/MetForge.git
 cd MetForge && bash scripts/install-codex-skills.sh
 # In a fresh Codex chat, ask "Use $metforge-project to review these findings."
 ```
