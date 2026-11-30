@@ -1,4 +1,0 @@
-interface:
-  display_name: "MetForge Model Diagnose"
-  short_description: "Standalone model diagnostics compatibility entry"
-  default_prompt: "Use $metforge-model-diagnose to diagnose this atmospheric-model experiment and identify the next decisive test."

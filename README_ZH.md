@@ -44,7 +44,6 @@ MetForge 是一组轻量、可复用的大气科学技能，为智能体补充�
 | [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | 分析大气场并诊断模式试验，包括平衡、守恒、收敛及误差增长 | “使用 `$metforge-analysis` 检查这个输送基准试验的收敛性。” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | 设计、生成、修改和审查大气科学图件 | “使用 `$metforge-figure` 将平衡流试验结果整理为可发表的对比图。” |
 | [`metforge-ppt`](skills/metforge-ppt/SKILL.md) | 用模板将已验收阶段结果整理为可编辑学术汇报 | “使用 `$metforge-ppt` 汇总本阶段结果，保留方法、反例与未解问题。” |
-| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | 既有模式诊断工作流的独立兼容入口 | “用 `$metforge-model-diagnose` 接着做之前的模式试验诊断。” |
 
 `skills/` 下的每个目录都是可独立安装的技能。技能可以按需协作，但不依赖中央调度器。
 
@@ -55,6 +54,10 @@ metforge-analysis 在科学计算前必须找到与当前问题和解释目标�
 项目现有参考不足时，先检索文献；检索后仍无法建立适用方法或核实必要细节，就停止该项分析，报告检索记录、缺失依据和未执行的工作，而不是自创替代诊断继续计算或生成机制结论。详见[方法来源与停止条件](skills/metforge-analysis/references/method-provenance.md)。
 
 `metforge-analysis` 的模式验证以有记录的基准、解析解、守恒量或有依据的对照为参照，用于判断数值行为。若用模式场计算科学诊断量或解释物理机制，仍按对应的文献方法约束执行。 [模式诊断参考](skills/metforge-analysis/references/model-diagnostics.md)
+
+## 出图范本
+
+`metforge-figure` 提供可复用的 Matplotlib 脚本，涵盖等值填色、等值线与可选矢量叠加，以及带可选区间的序列图。等值填色图支持共享色标，色标写明单位，填色与色标统一使用 `extend="both"`。 [出图范本](skills/metforge-figure/references/plot-templates.md)
 
 ## 阶段成果汇报
 
@@ -110,11 +113,11 @@ scripts/install-codex-skills.sh --check
 
 ```bash
 git pull --ff-only origin main
-scripts/install-codex-skills.sh
+scripts/install-codex-skills.sh --prune
 scripts/install-codex-skills.sh --check
 ```
 
-这些命令会拉取最新源码、同步全部技能（包括新增技能），并检查已安装副本是否一致。若最初使用了 `--dest PATH`，两条安装器命令也应带上相同选项。自定义修改应保留在源码 checkout 中，同步会替换受管理的已安装副本。如果本地改动导致 Git 无法快进，请先合并这些改动再重试；更新不会重置你的工作。若新技能尚未显示，重新打开智能体会话。
+这些命令会快进源码、同步当前技能、清理本安装器登记的旧入口并检查一致性。模式与动力核诊断统一使用 `$metforge-analysis`。若最初使用了 `--dest PATH`，两条安装器命令都带上该选项。同步前请把自定义修改保存在源码 checkout 中。若 Git 无法快进，先处理本地改动再重试。重新打开智能体会话即可加载更新后的技能列表。
 
 ### Claude Code
 
@@ -125,7 +128,7 @@ scripts/install-codex-skills.sh --check
 /plugin install metforge@metforge
 ```
 
-Claude Code 会从共享的 `skills/` 目录发现六个技能，对应命令为 `/metforge:metforge-project`、`/metforge:metforge-data`、`/metforge:metforge-analysis`、`/metforge:metforge-figure`、`/metforge:metforge-ppt` 和 `/metforge:metforge-model-diagnose`。
+Claude Code 会从共享的 `skills/` 目录发现五个技能，对应命令为 `/metforge:metforge-project`、`/metforge:metforge-data`、`/metforge:metforge-analysis`、`/metforge:metforge-figure` 和 `/metforge:metforge-ppt`。
 
 ### Hermes
 
@@ -143,7 +146,6 @@ hermes skills install yuanruichen/MetForge/skills/metforge-data
 hermes skills install yuanruichen/MetForge/skills/metforge-analysis
 hermes skills install yuanruichen/MetForge/skills/metforge-figure
 hermes skills install yuanruichen/MetForge/skills/metforge-ppt
-hermes skills install yuanruichen/MetForge/skills/metforge-model-diagnose
 ```
 
 Hermes 会将第三方 tap 视为社区来源，并在安装时进行安全扫描。

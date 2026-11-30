@@ -7,6 +7,7 @@ Audit the actual exported image or document, not only plotting code.
 - The figure answers one identifiable question.
 - Every panel has a unique evidence role.
 - Variables, units, period/sample, domain, and method are available in the figure or caption.
+- Colorbars show the plotted units, and filled contours and their colorbars extend at both ends. Vector overlays have a readable reference arrow and units.
 - Reference, anomaly, sign, normalization, and uncertainty definitions are explicit.
 - Comparisons use compatible grids, samples, masks, and scales or disclose differences.
 

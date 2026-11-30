@@ -45,7 +45,6 @@ After installation, describe the scientific task naturally or name a skill expli
 | [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | Analyze atmospheric fields and diagnose numerical-model tests, including balance, conservation, convergence, and error growth | “Use `$metforge-analysis` to check convergence in this transport benchmark.” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | Design, create, revise, and audit atmospheric-science figures | “Use `$metforge-figure` to turn these balance-test outputs into a publication-ready comparison.” |
 | [`metforge-ppt`](skills/metforge-ppt/SKILL.md) | Summarize validated stage results in an editable, template-based research presentation | “Use `$metforge-ppt` to turn the completed P1 results into a group-meeting talk.” |
-| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | Standalone compatibility entry for existing model-diagnostic workflows | “Continue this model-test workflow with `$metforge-model-diagnose`.” |
 
 Each directory under `skills/` is an independent installable unit. The skills may cooperate, but none requires a central orchestrator.
 
@@ -56,6 +55,10 @@ Before scientific computation, metforge-analysis requires a published method mat
 When project references are insufficient, search the literature. If no applicable method or necessary methodological detail can be established, stop that analysis and report the search, missing evidence, and work not run. Do not invent a replacement to keep producing results. See the [method-provenance gate](skills/metforge-analysis/references/method-provenance.md).
 
 The model-verification route in `metforge-analysis` uses a documented benchmark, analytic solution, invariant, or justified control to assess numerical behavior. For a scientific diagnostic or physical interpretation using simulation fields, apply the published-method gate. See [model diagnostics](skills/metforge-analysis/references/model-diagnostics.md).
+
+## Plot templates
+
+`metforge-figure` includes reusable Matplotlib templates for filled contours with line and vector overlays, and for labeled series with optional intervals. The contour template includes a shared colorbar with units and extensions at both ends. [Plot templates](skills/metforge-figure/references/plot-templates.md)
 
 ## Stage-result presentations
 
@@ -136,11 +139,11 @@ Run these commands from your existing MetForge checkout on `main`:
 
 ```bash
 git pull --ff-only origin main
-scripts/install-codex-skills.sh
+scripts/install-codex-skills.sh --prune
 scripts/install-codex-skills.sh --check
 ```
 
-This fetches the latest source, syncs every skill (including newly added skills), and verifies the installed copies. If you originally used `--dest PATH`, pass the same option to both installer commands. Keep custom changes in the source checkout: syncing replaces managed installed copies. If Git cannot fast-forward because of local changes, reconcile them before retrying; the update does not reset your work. If a new skill is not visible, open a new agent conversation.
+This fast-forwards the checkout, syncs the current skills, removes retired entries tracked by this installer, and verifies the installed copies. For model and dynamical-core diagnosis, use `$metforge-analysis`. If you originally used `--dest PATH`, pass it to both installer commands. Keep custom changes in the source checkout before syncing managed copies. If Git cannot fast-forward, reconcile local changes before retrying. Open a fresh agent conversation to pick up the new skill list.
 
 ### Claude Code
 
@@ -151,7 +154,7 @@ Register this repository as a marketplace, then install the MetForge plugin:
 /plugin install metforge@metforge
 ```
 
-Claude Code discovers all six skills from the shared `skills/` directory. They are available as `/metforge:metforge-project`, `/metforge:metforge-data`, `/metforge:metforge-analysis`, `/metforge:metforge-figure`, `/metforge:metforge-ppt`, and `/metforge:metforge-model-diagnose`.
+Claude Code discovers five skills from the shared `skills/` directory. They are available as `/metforge:metforge-project`, `/metforge:metforge-data`, `/metforge:metforge-analysis`, `/metforge:metforge-figure`, and `/metforge:metforge-ppt`.
 
 ### Hermes
 
@@ -169,7 +172,6 @@ hermes skills install yuanruichen/MetForge/skills/metforge-data
 hermes skills install yuanruichen/MetForge/skills/metforge-analysis
 hermes skills install yuanruichen/MetForge/skills/metforge-figure
 hermes skills install yuanruichen/MetForge/skills/metforge-ppt
-hermes skills install yuanruichen/MetForge/skills/metforge-model-diagnose
 ```
 
 Hermes treats third-party taps as community sources and security-scans skills during installation.

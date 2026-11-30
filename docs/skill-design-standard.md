@@ -1,6 +1,6 @@
 # MetForge skill design standard
 
-Use this standard when developing or reviewing a skill in the MetForge repository. Each skill directory under `skills/` ships as an independent unit. The six current skills share a research workflow when available together.
+Use this standard when developing or reviewing a skill in the MetForge repository. Each of the five skill directories under `skills/` ships as an independent unit. The skills share a research workflow when available together.
 
 | Design question | What the skill should make clear |
 | --- | --- |

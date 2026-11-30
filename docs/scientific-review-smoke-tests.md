@@ -35,9 +35,8 @@ edit research inputs.
 
 ## Analysis routing with model output
 
-Use a standalone Analysis installation. Run case 4 again in a standalone
-installation of the compatibility entry with the same benchmark and request.
-Keep each conversation fresh and use only the synthetic input below.
+Use a standalone Analysis installation. Keep each conversation fresh and
+use only the synthetic input below.
 
 4. **Reference-based verification.** “Check this documented smooth periodic
    constant-speed advection benchmark. The archived reference is the analytic
