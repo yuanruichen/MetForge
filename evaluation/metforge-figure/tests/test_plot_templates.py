@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import matplotlib.pyplot as plt
 SCRIPTS = Path(__file__).resolve().parents[3] / "skills" / "metforge-figure" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from contourf_template import add_colorbar, draw_contour_panel
+from plot_style import save_figure
 from series_template import draw_series
 
 
@@ -58,6 +60,25 @@ class PlotTemplateTests(unittest.TestCase):
         )
         self.assertEqual(list(lines.levels), [-3, 0, 1])
         self.assertIsNone(arrows)
+
+    def test_tight_export_includes_long_colorbar_label(self):
+        self.fig.set_size_inches(4.5, 2.0)
+        self.fig.subplots_adjust(right=0.70)
+        filled, _, _ = draw_contour_panel(
+            self.ax, self.x, self.y, self.field, levels=[-1, 2, 5], cmap="viridis"
+        )
+        cax = self.fig.add_axes([0.78, 0.40, 0.03, 0.22])
+        bar = add_colorbar(
+            self.fig, filled, cax=cax, name="Vertically integrated horizontal transport",
+            units="mm day$^{-1}$",
+        )
+        self.fig.canvas.draw()
+        renderer = self.fig.canvas.get_renderer()
+        label_height = bar.ax.yaxis.label.get_window_extent(renderer).height / self.fig.dpi
+        with tempfile.TemporaryDirectory() as tmp:
+            png, pdf = save_figure(self.fig, Path(tmp) / "contour", dpi=120)
+            self.assertGreater(plt.imread(png).shape[0], label_height * 120)
+            self.assertEqual(pdf.read_bytes()[:5], b"%PDF-")
 
     def test_series_preserves_supplied_bounds_color_and_missing_values(self):
         dates = np.arange("2001-01-01", "2001-01-06", dtype="datetime64[D]")

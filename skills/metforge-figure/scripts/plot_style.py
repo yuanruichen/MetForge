@@ -21,6 +21,7 @@ FIGURE_STYLE = {
     "pdf.fonttype": 42,
     "figure.facecolor": "white",
     "savefig.facecolor": "white",
+    "savefig.transparent": False,
     "savefig.dpi": DPI,
 }
 
@@ -38,6 +39,12 @@ def save_figure(fig, stem, *, dpi=DPI):
     stem.parent.mkdir(parents=True, exist_ok=True)
     png = stem.parent / f"{stem.name}.png"
     pdf = stem.parent / f"{stem.name}.pdf"
-    fig.savefig(png, dpi=dpi, bbox_inches="tight")
-    fig.savefig(pdf, dpi=dpi, bbox_inches="tight")
+    extra_artists = fig.get_default_bbox_extra_artists()
+    # A colorbar label can extend beyond a short axis's layout bounds.
+    for ax in fig.axes:
+        for label in (ax.xaxis.label, ax.yaxis.label):
+            if label.get_visible() and label.get_in_layout() and label.get_text():
+                extra_artists.append(label)
+    for path in (png, pdf):
+        fig.savefig(path, dpi=dpi, bbox_inches="tight", bbox_extra_artists=extra_artists)
     return png, pdf

@@ -113,7 +113,7 @@ def main():
         panel_box = axes[-1].get_position()
         cax = fig.add_axes([0.90, panel_box.y0, 0.018, panel_box.height])
         add_colorbar(
-            fig, filled, cax=cax, name="Illustrative anomaly",
+            fig, filled, cax=cax, name="Anomaly",
             units=r"mm day$^{-1}$", ticks=[-3, -2, -1, 0, 1, 2, 3],
         )
         stem = "contourf_map_example" if args.map else "contourf_example"

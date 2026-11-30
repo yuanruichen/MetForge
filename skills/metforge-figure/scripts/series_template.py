@@ -50,7 +50,7 @@ def main():
             xlim=(-15, 15),
         )
         ax.set_title("Example series with supplied intervals", loc="left")
-        ax.legend(loc="upper left", ncol=3)
+        ax.legend(loc="upper left", ncol=2)
         fig.tight_layout()
         save_figure(fig, args.output_dir / "series_example")
         plt.close(fig)
