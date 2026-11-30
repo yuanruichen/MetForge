@@ -17,6 +17,7 @@ class Finding(NamedTuple):
 
 
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$")
+HEADING_ANCHOR = re.compile(r"\s+\{#([^\s{}]+)(?:\s+[^{}]*)?\}$")
 ENTRY_ID = re.compile(r"^(?:\[?\d{4}-\d{2}-\d{2}\]?\s*[·|:：—–-]?\s*)?\[?(D\d+)\b", re.I)
 ANCHOR = re.compile(r"""<a\b[^>]*?\s(?:id|name)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))[^>]*>""", re.I)
 FENCE = re.compile(r"^ {0,3}(```+|~~~+)(.*)$")
@@ -56,6 +57,7 @@ def log_index(lines, findings):
     """Index explicit anchors, heading fragments, and stable D identifiers."""
     fragments = set()
     explicit = set()
+    heading_anchors = {}
     heading_entries = {}
     entries = []
     nonblank = [(number, line) for number, line in lines if line.strip()]
@@ -64,7 +66,12 @@ def log_index(lines, findings):
         heading = HEADING.match(line)
         if heading is None:
             continue
-        title = LINK.sub(lambda link: link["label"], heading[1])
+        title = heading[1]
+        custom_anchor = HEADING_ANCHOR.search(title)
+        if custom_anchor:
+            heading_anchors[number] = custom_anchor[1]
+            title = title[:custom_anchor.start()]
+        title = LINK.sub(lambda link: link["label"], title)
         title = re.sub(r"<[^>]+>", "", title)
         slug = re.sub(r"[^\w -]", "", title.lower()).strip().replace(" ", "-")
         fragment = slug
@@ -79,8 +86,11 @@ def log_index(lines, findings):
             entries.append((number, stable_id[1].casefold()))
 
     for index, (number, line) in enumerate(nonblank):
-        for anchor in ANCHOR.finditer(line):
-            name = next(value for value in anchor.groups() if value is not None)
+        anchors = [next(value for value in anchor.groups() if value is not None)
+                   for anchor in ANCHOR.finditer(line)]
+        if number in heading_anchors:
+            anchors.append(heading_anchors[number])
+        for name in anchors:
             stable_id = name.casefold() if re.fullmatch(r"D\d+", name, re.I) else None
             key = stable_id or name
             if key in explicit:

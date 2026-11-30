@@ -51,6 +51,14 @@ class ValidateProjectTests(unittest.TestCase):
         self.assertEqual([item.level for item in findings], ["WARNING"])
         self.assertIn("legacy format", findings[0].message)
 
+    def test_legacy_explicit_heading_anchor(self):
+        self.write_docs(
+            "# Project\nStatus: Draft\n[自定义标题](log.md#typed-coupling) [稳定条目](log.md#d004)\n",
+            "# Log\n\n### 分型后的环流 {#typed-coupling .report}\n\n"
+            "## D004 — 路径比较 {#d004}\n",
+        )
+        self.assertEqual(validate(self.project), [])
+
     def test_duplicate_entry_headings_with_one_explicit_anchor(self):
         self.write_docs(
             "# Project\nStatus: Draft\n",
