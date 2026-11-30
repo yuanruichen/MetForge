@@ -63,4 +63,4 @@ Return the figure, source code, and a short audit note covering:
 - remaining uncertainty or limitations
 - processing record, including scheduler job IDs when used
 
-If scientific calculation rather than visualization is unresolved, use `metforge-analysis`. If the question is why a model test fails, use `metforge-model-diagnose` instead of inventing a stronger interpretation.
+Use `metforge-analysis` when the task needs a scientific calculation or a diagnosis of model-test behavior before the figure can be interpreted.

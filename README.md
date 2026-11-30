@@ -32,7 +32,7 @@ After installation, describe the scientific task naturally or name a skill expli
 | Trend, filtering, and statistics | `Use $metforge-analysis to detrend and 20–100-day filter this continuous daily field, then calculate EOFs, regression maps, and lag composites with serial-dependence-aware uncertainty.` |
 | Design an atmospheric figure | `Use $metforge-figure to turn these MJO composite fields into a clear longitude–time figure with consistent scales, units, and propagation guides.` |
 | Audit an existing figure | `Use $metforge-figure to audit this multi-panel map for scientific comparability, color normalization, labels, projection artifacts, and export quality.` |
-| Diagnose a dynamical-core test | `Use $metforge-model-diagnose to determine why RMS error grows in this balanced-flow test and propose the smallest experiment that separates spatial imbalance from a growing computational mode.` |
+| Diagnose a dynamical-core test | `Use $metforge-analysis to determine why RMS error grows in this balanced-flow test and propose the smallest experiment that separates spatial imbalance from a growing computational mode.` |
 | Summarize a completed analysis stage | `Use $metforge-ppt to summarize this verified stage using the academic template, keeping the source figures, methods, counterexamples and unresolved questions visible.` |
 | Combine analysis and visualization | `Use $metforge-analysis to calculate the diagnostic fields and statistics, then use $metforge-figure only for the panels needed to support the conclusion.` |
 
@@ -42,18 +42,20 @@ After installation, describe the scientific task naturally or name a skill expli
 |---|---|---|
 | [`metforge-project`](skills/metforge-project/SKILL.md) | Define and challenge research questions, compare hypotheses and evidence, and maintain `proj.md` and `log.md` | “Use `$metforge-project` to work out which observation would distinguish two explanations.” |
 | [`metforge-data`](skills/metforge-data/SKILL.md) | Find, download, subset, validate, and document atmospheric datasets | “Use `$metforge-data` to download ERA5 hourly winds for this domain.” |
-| [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | Calculate indices, meteorological diagnostics, trends, filters, EOFs, regression, and composites | “Use `$metforge-analysis` to calculate this circulation index and its trend.” |
+| [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | Analyze atmospheric fields and diagnose numerical-model tests, including balance, conservation, convergence, and error growth | “Use `$metforge-analysis` to check convergence in this transport benchmark.” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | Design, create, revise, and audit atmospheric-science figures | “Use `$metforge-figure` to turn these balance-test outputs into a publication-ready comparison.” |
 | [`metforge-ppt`](skills/metforge-ppt/SKILL.md) | Summarize validated stage results in an editable, template-based research presentation | “Use `$metforge-ppt` to turn the completed P1 results into a group-meeting talk.” |
-| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | Diagnose dynamical-core tests, numerical experiments, balance, conservation, convergence, and error growth | “Use `$metforge-model-diagnose` to determine why the balanced-flow experiment drifts.” |
+| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | Standalone compatibility entry for existing model-diagnostic workflows | “Continue this model-test workflow with `$metforge-model-diagnose`.” |
 
 Each directory under `skills/` is an independent installable unit. The skills may cooperate, but none requires a central orchestrator.
 
-## Literature-grounded analysis
+## Scientific analysis and model verification
 
 Before scientific computation, metforge-analysis requires a published method matched to the question and intended interpretation, with the actual method section/equation verified. Only small, documented adaptations are allowed. A standard formula or software package does not justify an otherwise unsupported diagnostic or physical attribution.
 
 When project references are insufficient, search the literature. If no applicable method or necessary methodological detail can be established, stop that analysis and report the search, missing evidence, and work not run. Do not invent a replacement to keep producing results. See the [method-provenance gate](skills/metforge-analysis/references/method-provenance.md).
+
+The model-verification route in `metforge-analysis` uses a documented benchmark, analytic solution, invariant, or justified control to assess numerical behavior. For a scientific diagnostic or physical interpretation using simulation fields, apply the published-method gate. See [model diagnostics](skills/metforge-analysis/references/model-diagnostics.md).
 
 ## Stage-result presentations
 

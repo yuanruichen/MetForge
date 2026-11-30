@@ -1,6 +1,6 @@
 ---
 name: metforge-model-diagnose
-description: Diagnose atmospheric-model and dynamical-core experiments. Use for idealized tests, balanced flow, hydrostatic rest, density currents, advection, gravity/acoustic waves, mountain waves, baroclinic instability, conservation and budget closure, error growth, convergence, timestep/resolution/domain/MPI sensitivity, solver comparisons, and physical-consistency failures. Also use when the agent must design the smallest experiment that distinguishes discretization error, round-off, solver behavior, configuration differences, parallel decomposition, and genuine physical response. Not for general indices, trends, filtering, EOFs, regression, or composites; use metforge-analysis for those calculations.
+description: Standalone compatibility entry for atmospheric-model and dynamical-core diagnostics in existing workflows or individual installations. Use for idealized benchmarks, balance, conservation, convergence, error growth and controlled comparisons of timestep, grid, solver, precision or MPI decomposition.
 license: MIT
 metadata:
   author: yuanruichen
@@ -11,6 +11,8 @@ metadata:
 # MetForge Model Diagnose
 
 Turn model output into a falsifiable diagnosis. Prefer the next decisive check over a long catalog of generic plots.
+
+Use this entry for existing explicit calls and standalone installations. For new tasks in a combined installation, `metforge-analysis` includes this model diagnosis workflow.
 
 ## Diagnostic workflow
 

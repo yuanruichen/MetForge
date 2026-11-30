@@ -32,7 +32,7 @@ MetForge 是一组轻量、可复用的大气科学技能，为智能体补充�
 | 趋势、滤波和统计分析 | `使用 $metforge-analysis 对连续逐日场去趋势并进行 20–100 天滤波，然后计算 EOF、回归图和滞后合成，并考虑时间自相关。` |
 | 设计大气科学图件 | `使用 $metforge-figure 将这些 MJO 合成场设计为清晰的经度–时间图，统一色标和单位，并标出传播速度参考线。` |
 | 审查已有图件 | `使用 $metforge-figure 审查这张多面板地图的科学可比性、色标、标签、投影伪影和导出质量，并优先修改最关键的问题。` |
-| 诊断动力框架试验 | `使用 $metforge-model-diagnose 判断平衡流试验中 RMS 误差为何增长，并设计一个最小试验，区分空间离散失衡与增长的计算模态。` |
+| 诊断动力框架试验 | `使用 $metforge-analysis 判断平衡流试验中 RMS 误差为何增长，并设计一个最小试验，区分空间离散失衡与增长的计算模态。` |
 | 组合分析与可视化 | `使用 $metforge-analysis 计算诊断变量和统计量，再使用 $metforge-figure 生成支撑结论所必需的图件。` |
 
 ## 技能
@@ -41,18 +41,20 @@ MetForge 是一组轻量、可复用的大气科学技能，为智能体补充�
 |---|---|---|
 | [`metforge-project`](skills/metforge-project/SKILL.md) | 定义和质疑科学问题，比较假说与证据，维护 `proj.md` 和 `log.md` | “使用 `$metforge-project`，一起判断哪条观测能区分两种解释。” |
 | [`metforge-data`](skills/metforge-data/SKILL.md) | 查找、下载、裁剪、验证并记录大气科学数据 | “使用 `$metforge-data` 下载该区域的 ERA5 逐小时风场。” |
-| [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | 计算指数、气象诊断变量、趋势、滤波、EOF、回归和合成 | “使用 `$metforge-analysis` 计算该环流指数及其趋势。” |
+| [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | 分析大气场并诊断模式试验，包括平衡、守恒、收敛及误差增长 | “使用 `$metforge-analysis` 检查这个输送基准试验的收敛性。” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | 设计、生成、修改和审查大气科学图件 | “使用 `$metforge-figure` 将平衡流试验结果整理为可发表的对比图。” |
 | [`metforge-ppt`](skills/metforge-ppt/SKILL.md) | 用模板将已验收阶段结果整理为可编辑学术汇报 | “使用 `$metforge-ppt` 汇总本阶段结果，保留方法、反例与未解问题。” |
-| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | 诊断动力框架、理想试验、平衡、守恒、收敛和误差增长 | “使用 `$metforge-model-diagnose` 判断平衡流试验为何随积分时间漂移。” |
+| [`metforge-model-diagnose`](skills/metforge-model-diagnose/SKILL.md) | 既有模式诊断工作流的独立兼容入口 | “用 `$metforge-model-diagnose` 接着做之前的模式试验诊断。” |
 
 `skills/` 下的每个目录都是可独立安装的技能。技能可以按需协作，但不依赖中央调度器。
 
-## 文献方法约束
+## 科学分析与模式验证
 
 metforge-analysis 在科学计算前必须找到与当前问题和解释目标对应的已发表方法，核对原文中的方法章节、公式或操作定义；只允许保留方法定义、假设与解释范围的小幅改动，并明确记录差异。通用公式、已有软件包、数值闭合或图形效果，都不能替代具体诊断的方法依据。
 
 项目现有参考不足时，先检索文献；检索后仍无法建立适用方法或核实必要细节，就停止该项分析，报告检索记录、缺失依据和未执行的工作，而不是自创替代诊断继续计算或生成机制结论。详见[方法来源与停止条件](skills/metforge-analysis/references/method-provenance.md)。
+
+`metforge-analysis` 的模式验证以有记录的基准、解析解、守恒量或有依据的对照为参照，用于判断数值行为。若用模式场计算科学诊断量或解释物理机制，仍按对应的文献方法约束执行。 [模式诊断参考](skills/metforge-analysis/references/model-diagnostics.md)
 
 ## 阶段成果汇报
 
