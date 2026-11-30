@@ -39,7 +39,7 @@ MetForge 是一组轻量、可复用的大气科学技能，为智能体补充�
 
 | 技能 | 适用任务 | 示例 |
 |---|---|---|
-| [`metforge-project`](skills/metforge-project/SKILL.md) | 通过问答澄清科学问题与假设，创建、继续和更新 `proj.md` / `log.md` | “使用 `$metforge-project`，把这个研究想法逐步整理成简洁的项目核心。” |
+| [`metforge-project`](skills/metforge-project/SKILL.md) | 定义和质疑科学问题，比较假说与证据，维护 `proj.md` 和 `log.md` | “使用 `$metforge-project`，一起判断哪条观测能区分两种解释。” |
 | [`metforge-data`](skills/metforge-data/SKILL.md) | 查找、下载、裁剪、验证并记录大气科学数据 | “使用 `$metforge-data` 下载该区域的 ERA5 逐小时风场。” |
 | [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | 计算指数、气象诊断变量、趋势、滤波、EOF、回归和合成 | “使用 `$metforge-analysis` 计算该环流指数及其趋势。” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | 设计、生成、修改和审查大气科学图件 | “使用 `$metforge-figure` 将平衡流试验结果整理为可发表的对比图。” |
@@ -62,18 +62,17 @@ metforge-analysis 在科学计算前必须找到与当前问题和解释目标�
 
 ## 固定执行与开放探索
 
-固定任务（例如按已定定义复算合成）直接做到验证，不增加科学初审。
-开放探索先确定哪组证据能改变判断，第一批相关证据就绪后做一次[科学初审](skills/metforge-analysis/references/scientific-review.md)。
-有独立上下文时先单独看证据，再看执行者的结论；否则明确标为同会话自检。
+固定任务（例如按已定定义复算合成）直接执行并验证。开放探索先与研究者讨论值得回答的问题，再确定哪组证据能改变判断。投入重要分析前审查设计，采纳关键解释前审查结果。每次审查标明对应方案和证据。独立上下文不可用时，记录同会话自查和独立审查待完成。[Project 审查流程](skills/metforge-project/references/evidence-assessment.md) · [Analysis 科学初审](skills/metforge-analysis/references/scientific-review.md)
 
-- 固定执行：「用 `$metforge-analysis` 按已核验的方法复算这批合成，不改定义，检查样本数和单位。」
-- 开放探索：「用 `$metforge-project` 规划如何区分雨带位移和强度变化，用 `$metforge-analysis` 只跑约定的比较，然后审查证据能区分什么。」
+- 「用 `$metforge-analysis` 按已核验的方法复算这批合成，沿用现有定义，检查样本数和单位。」
+- 「用 `$metforge-project` 一起讨论雨带峰位移动是逐例位移还是事件构成变化。提议最小比较，说明看到什么就可以停止或推进。」
+- 「用已定字段重画图 3，色标上下限设为 −4 和 +4 mm/day。」这类改图可以直接把已知项目上下文交给 `$metforge-figure`。
 
 研究仓库的 `AGENTS.md` 可选规则：「开放探索先读当前问题和约定判据，得到能影响决策的证据后先初审，再提升结论或开启支线。科学方向由研究者决定。固定诊断无需初审。」
 
 ## 科研项目文档
 
-`metforge-project` 通过少量、有针对性的问题逐步收敛研究设计，区分文献发现、直接观测、当前假设和科学解释。已有项目笔记会直接复用；尚未决定的选择明确保留，不代替研究者作答。
+`metforge-project` 继承研究者的科学意图，通过有针对性的讨论改进核心问题。从物理过程生成候选解释，再选择能区分它们的检验。根据实际证据分别判断诊断、假说和科学问题到了哪一步，保存已采纳的决定与待议事项。
 
 ```text
 使用 $metforge-project，根据这些笔记开始 spcz-moist-margin 项目。每轮先问一个关键问题。
@@ -81,7 +80,7 @@ metforge-analysis 在科学计算前必须找到与当前问题和解释目标�
 使用 $metforge-project 更新 spcz-moist-margin：根据这份新证据追加 log.md，重新评估 H1，并修订 proj.md 中受影响的判断和计划。
 ```
 
-文档放在实际科研仓库的 `doc/core/research/<projname>/`：`proj.md` 保留简洁的当前核心，`log.md` 追加有日期的证据与决策。实质性讨论节点会保存草案和下一问题，方便跨会话继续。确认研究计划不等于验证假设；没有真实证据的初始化不会生成实验结果。具体运行过程仍记录在项目原有的日志或溯源位置。
+实际科研仓库的 `doc/core/research/<projname>/proj.md` 保存当前科学核心，`log.md` 追加有日期的证据和决定。记下下一步和搁置支线的重开条件，供新会话接续。具体运行过程仍记录在项目原有的日志或溯源位置。[Skill 设计标准](docs/skill-design-standard.md) · [Project 验收](evaluation/metforge-project/phase-i.md)
 
 ## 安装
 

@@ -40,7 +40,7 @@ After installation, describe the scientific task naturally or name a skill expli
 
 | Skill | Use it for | Example |
 |---|---|---|
-| [`metforge-project`](skills/metforge-project/SKILL.md) | Clarify research questions and hypotheses through dialogue; create, resume, and update `proj.md` and `log.md` | “Use `$metforge-project` to turn this research idea into a concise project core.” |
+| [`metforge-project`](skills/metforge-project/SKILL.md) | Define and challenge research questions, compare hypotheses and evidence, and maintain `proj.md` and `log.md` | “Use `$metforge-project` to work out which observation would distinguish two explanations.” |
 | [`metforge-data`](skills/metforge-data/SKILL.md) | Find, download, subset, validate, and document atmospheric datasets | “Use `$metforge-data` to download ERA5 hourly winds for this domain.” |
 | [`metforge-analysis`](skills/metforge-analysis/SKILL.md) | Calculate indices, meteorological diagnostics, trends, filters, EOFs, regression, and composites | “Use `$metforge-analysis` to calculate this circulation index and its trend.” |
 | [`metforge-figure`](skills/metforge-figure/SKILL.md) | Design, create, revise, and audit atmospheric-science figures | “Use `$metforge-figure` to turn these balance-test outputs into a publication-ready comparison.” |
@@ -63,18 +63,23 @@ At a coherent, validated analysis milestone, `metforge-analysis` hands the stage
 
 ## Fixed execution and scientific exploration
 
-A fixed request (for example, rerunning an agreed composite without changing
-its definition) runs through validation without a review checkpoint. For open
-exploration, record one test that could change the research decision. After the
-first relevant evidence batch, use [preliminary scientific review](skills/metforge-analysis/references/scientific-review.md)
-to challenge inference and surface the smallest next decision. Use an independent
-review context when available; otherwise label it a same-session self-check.
+A fixed request, such as rerunning an agreed composite, goes directly to validation.
+For open exploration, first decide with the researcher what is worth explaining
+and which test could change the decision. Review consequential designs before
+committing resources and consequential evidence before adopting an interpretation.
+When a separate reviewer context is unavailable, record the same-session self-check
+and keep independent review pending. Each review identifies the design and evidence
+it assessed. See the [Project review protocol](skills/metforge-project/references/evidence-assessment.md)
+and [Analysis preliminary review](skills/metforge-analysis/references/scientific-review.md).
 
-- Fixed: “Use `$metforge-analysis` to rerun the documented composite unchanged
+- “Use `$metforge-analysis` to rerun the documented composite unchanged
   for these dates; verify sample counts and units.”
-- Exploratory: “Use `$metforge-project` to plan how to distinguish a rainfall
-  band's displacement from an intensity change. Run only the agreed comparison
-  with `$metforge-analysis`, then review what the evidence can distinguish.”
+- “Use `$metforge-project` to discuss whether a shifted rain-band peak reflects
+  motion within events or a change in which events dominate. Propose the smallest
+  comparison and tell me what evidence would be sufficient to stop or advance.”
+- “Rerender Figure 3 with the existing fields and symmetric color bounds of
+  −4 and +4 mm/day.” A specified figure change can go directly to
+  `$metforge-figure` with the established project context.
 
 Optional rule for a research repository's `AGENTS.md`:
 “For open scientific exploration, read the current question and agreed criteria
@@ -84,7 +89,11 @@ Fixed diagnostics do not require preliminary review.”
 
 ## Research project documents
 
-`metforge-project` develops the scientific design through a short, adaptive interview. It separates literature, observations, hypotheses, and interpretation. Existing project notes are reused; unresolved choices remain visible until the researcher settles them.
+`metforge-project` carries forward the researcher's intent and uses focused dialogue
+to refine the core question. It develops physical explanations before choosing
+tests, then assesses what the evidence changes for the diagnostic, the hypothesis
+and the question. It records consequential decisions and keeps unresolved
+choices visible.
 
 ```text
 Use $metforge-project to start a project named spcz-moist-margin from these notes. Ask one key question at a time.
@@ -92,7 +101,12 @@ Use $metforge-project to resume spcz-moist-margin from its documents and continu
 Use $metforge-project to update spcz-moist-margin from this new evidence: append log.md, reassess H1, and revise the affected parts of proj.md.
 ```
 
-The documents belong in the active research repository at `doc/core/research/<projname>/`: `proj.md` holds the concise current core, and `log.md` retains dated evidence and decisions. Meaningful checkpoints save the draft and next question for later sessions. Confirmation of the plan does not verify its hypotheses; initialization records no experimental results unless actual evidence was provided. Detailed execution records stay in the project's existing provenance location.
+In the active research repository, `doc/core/research/<projname>/proj.md`
+holds the current scientific core and `log.md` retains dated evidence and
+decisions. Record the agreed next action and what would reopen a parked branch
+so a later session can resume it. Keep detailed execution records in the
+project's existing provenance location. See the [skill design standard](docs/skill-design-standard.md)
+and [Project evaluation](evaluation/metforge-project/phase-i.md).
 
 ## Install
 
