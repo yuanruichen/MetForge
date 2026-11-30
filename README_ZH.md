@@ -1,10 +1,14 @@
 # MetForge
 
-MetForge 为大气科学研究提供可复用的 AI 技能，覆盖科学问题、假说和证据。
+<p align="center">
+  <img src="docs/assets/metforge_title_clean_vector.svg" alt="MetForge — 大气科学 Skills" width="860">
+</p>
 
-已有研究发现，AI 的新颖想法可能在实验后失去优势，研究智能体仍会在许多科学编程任务中失败。 [Si 等](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
+<p align="center">
+  <a href="README.md">English</a> · 简体中文
+</p>
 
-南太平洋雨带受不同尺度过程的相互作用影响。MetForge 让研究者参与决定要解释什么、检验哪些假说，以及证据能支持什么判断。 [Matthews（2012）](https://doi.org/10.1002/qj.1870)
+MetForge 是一组面向大气科学研究的 AI 智能体技能，旨在支持科学解释的提出与检验。实证研究表明，AI 生成的研究构想在实验检验后可能失去初评中的新颖性优势，科研智能体也仍难以稳定完成科学编程任务。基于这些发现，MetForge 让研究者与智能体共同界定科学问题、设计能够区分竞争假说的检验，并判断证据能够支持哪些结论。 [Si 等](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
 
 ## News
 
@@ -30,4 +34,4 @@ cd MetForge && bash scripts/install-codex-skills.sh
 
 Skill 组选出了位移相同、追踪结果有别的一对事件，并写明何时扩大检验。 [提示词、完整回复与项目记录](evaluation/metforge-project/readme-comparison/)
 
-[English](README.md) · [安装与更新](docs/installation.md) · [全部五个技能](skills/) · [Phase I 验收](evaluation/metforge-project/phase-i.md)
+[安装与更新](docs/installation.md) · [全部五个技能](skills/) · [Phase I 验收](evaluation/metforge-project/phase-i.md)
