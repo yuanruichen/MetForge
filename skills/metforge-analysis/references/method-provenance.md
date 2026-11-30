@@ -10,7 +10,7 @@ A validated package is an implementation choice after method selection. Its avai
 
 ## Pre-computation method record
 
-For each distinct scientific diagnostic, record:
+Copy the [scientific diagnostic record](../assets/scientific-diagnostic-record.md) or complete the corresponding fields in the existing analysis specification. For each distinct scientific diagnostic, record:
 
 | Field | Required information |
 | --- | --- |

@@ -1,0 +1,28 @@
+core_claim: ""
+comparison: ""
+audience: ""
+panels:
+  - id: a
+    evidence_role: ""
+    data: ""
+    data_version_or_log_id: ""
+    encoding: ""
+diagnostics:
+  variables: []
+  units: []
+  domain: ""
+  period_or_sample: ""
+  transformations: []
+  uncertainty_or_significance: ""
+comparability:
+  shared_limits: true
+  shared_color_scale_groups: []
+  common_grid: ""
+  reference: ""
+export:
+  dimensions: ""
+  formats: []
+  dpi: 300
+  acceptance_checks: []
+  reviewed_export_or_log_id: ""
+risks: []

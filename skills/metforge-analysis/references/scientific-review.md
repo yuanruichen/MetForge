@@ -50,6 +50,13 @@ diagnostics or jobs, or decide what the project will pursue. The executor can
 record the review and proposal in the research log if in scope, but keeps
 researcher decisions distinct and provisional claims labeled. Surface unresolved
 material issues before accepting a stage or preparing its results deck.
+
+Bind the brief to the reviewed question and decision criterion, the method or
+experiment specification revision, and the exact figure, table or run versions
+or log IDs. A material change to the hypothesis, method, sample, comparison or
+interpretation requires a fresh judgment of the affected claim. Keep the earlier
+brief attached to the evidence it assessed.
+
 Continue along a pre-authorized conditional branch only when its criterion is
 met and no material review issue undermines it. Otherwise present the one
 decision needed. For a re-review, check each material issue against the revised

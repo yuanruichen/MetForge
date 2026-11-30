@@ -14,22 +14,18 @@ Obtain the smallest scientifically sufficient dataset, preserve the source produ
 
 ## Workflow
 
-1. Define the data contract before downloading:
-   - scientific variable and accepted source variable names
-   - product, processing level, experiment/member, or reanalysis stream
-   - spatial domain, grid, vertical coordinate, time range, and frequency
-   - units, calendar, accumulation convention, and expected volume
-   - required credentials, license, and citation
-2. Inspect existing files and project conventions. Reuse valid local data instead of downloading duplicates.
-3. Select an authoritative source. Read [references/source-selection.md](references/source-selection.md) when the source or access route is uncertain. Verify current API syntax against official documentation; do not invent product identifiers.
-4. Plan a restartable request:
-   - subset at the server when scientifically safe
-   - batch large requests by year, month, variable, or level
-   - keep credentials outside scripts and version control
-   - keep raw files immutable
-5. Download one representative batch first. Do not launch the full request until the sample passes the checks below.
-6. Validate the sample, then scale out. Use lazy xarray/dask operations for large collections and reduce before materializing arrays.
-7. Record provenance. Follow [references/dataset-contract.md](references/dataset-contract.md) for the manifest and handoff fields.
+1. Recover the variable, use, and agreed sampling from the request or project record. Inspect existing files and reuse any that meet the contract.
+2. Verify the provider's current product identifiers and API against official documentation. If a product choice changes the variable definition, period, or sample, explain the trade-off and involve the researcher in that choice.
+3. Plan a restartable request. Subset at the server when scientifically safe, batch large requests by an appropriate dimension, and keep credentials outside scripts and manifests.
+4. Validate a representative batch before scaling the request. Use lazy xarray/dask operations for large collections and reduce before materializing arrays.
+
+## Required resources and outputs
+
+| Current task | Read or use | Produce |
+| --- | --- | --- |
+| Choose a data product or access route | [Source selection](references/source-selection.md) and the provider's documentation | Versioned product and access route, coverage and scientific trade-offs. |
+| Plan a download or preprocessing batch | [Dataset contract](references/dataset-contract.md) and [manifest template](assets/dataset-manifest.yaml) | Exact request or runnable script, expected volume and representative batch with acceptance checks. |
+| Validate, reuse or deliver a collection | [Dataset contract and collection checks](references/dataset-contract.md) | Actual files, validation evidence, coverage or integrity gaps, and a manifest or equivalent record. |
 
 ## Execution mode and processing record
 
@@ -41,21 +37,6 @@ Before downloading or preprocessing, inspect the current machine, available memo
 - For submitted work, capture the job script, job ID, resources, environment activation, stdout/stderr paths, and terminal status.
 
 After every completed download, preprocessing call, or batch stage, append a record to the project's existing log/provenance location. If none exists, use `output/logs/YYYYMMDD-HHMM-<task>.md`. Record source and inputs, software environment, direct/Slurm decision, commands or request payload, parameters, outputs, checksums when appropriate, validation, deviations, and status. Redact credentials, tokens, cookies, and signed URLs. If files cannot be written, return the same record explicitly in the response.
-
-## Validation gate
-
-Check at least:
-
-- requested variables and actual units
-- dimension names, sizes, and coordinate ordering
-- latitude direction and longitude convention
-- time coverage, cadence, calendar, and duplicated/missing timestamps
-- pressure-level ordering or hybrid-coordinate metadata
-- fill values, missing-data fraction, and plausible numeric range
-- accumulation versus instantaneous fields
-- sample spatial plot or summary statistics when they can reveal a wrong product
-
-Treat a successful HTTP response as transport success, not scientific validation.
 
 ## File behavior
 

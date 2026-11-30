@@ -1,33 +1,6 @@
 # Figure contract
 
-Complete this before substantial plotting. Infer fields from the task when the answer is already clear.
-
-```yaml
-core_claim: ""
-comparison: ""
-audience: "exploration | group meeting | paper | review response"
-panels:
-  - id: a
-    evidence_role: ""
-    data: ""
-    encoding: ""
-diagnostics:
-  variables: []
-  units: []
-  domain: ""
-  period_or_sample: ""
-  transformations: []
-  uncertainty_or_significance: ""
-comparability:
-  shared_limits: true
-  common_grid: ""
-  reference: ""
-export:
-  dimensions: ""
-  formats: []
-  dpi: 300
-risks: []
-```
+Copy the [figure contract template](../assets/figure-contract.yaml) or use the same fields in the project record before substantial plotting. Infer fields that the task already specifies. Record which panel groups have a meaningful common color scale. Use the [plot templates reference](plot-templates.md) for layout detail and the [QA checklist](qa-checklist.md) to audit the resulting export.
 
 ## Evidence hierarchy
 

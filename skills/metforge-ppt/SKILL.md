@@ -11,16 +11,23 @@ metadata:
 # MetForge PPT
 
 Turn verified stage results into a concise scientific argument. Default to the
-user's locally registered academic template and read the
-[academic style profile](references/academic-minimal-style.md). A newer user
-template or explicit format request takes precedence. User attachments remain
-private: permission to use a template does not authorize publishing that file.
+user's locally registered academic template. A newer user template or explicit
+format request takes precedence. Keep user attachments private within the
+authorized task.
+
+## Required resources and outputs
+
+| Current task | Read or use | Produce |
+| --- | --- | --- |
+| Recover an accepted stage or a requested progress checkpoint | [Stage handoff](references/stage-handoff.md) | Stage status, verified evidence and method records, and the supported scope of claims. |
+| Plan or author the deck | [Stage deck plan](assets/stage-deck-plan.md), [academic style profile](references/academic-minimal-style.md), and [template resolver](scripts/template_path.py) | Slide-to-evidence map and editable deck, or the evidence plan and a named template blocker. |
+| Check and deliver the final deck | [Stage review and handoff](references/stage-handoff.md), [style profile](references/academic-minimal-style.md), and [package inspector](scripts/pptx_inspect.py) | Versioned PPTX, inspected preview when available, and evidence and export checks tied to that deck. |
 
 ## Recover the stage
 
 Read applicable instructions, the actual project's `proj.md`, recent `log.md`,
 stage report, exact requirements, run/method record and final figure/table
-manifests. Read the [stage handoff](references/stage-handoff.md). Distinguish
+manifests. Distinguish
 completed/validated, blocked, not run and superseded work. A run or render is not
 scientific validation. Never promote a plan or an unresolved method to a result.
 

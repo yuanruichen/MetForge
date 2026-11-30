@@ -18,7 +18,8 @@ format is unnecessary when the project's records already contain the information
 - Null/opposing results, sensitivity, missing samples and censoring categories.
 - Uncertainty, causal limits, work not run and the next test.
 
-Create a slide-to-evidence manifest. Notes retain detailed settings and method
+Use the [stage deck plan](../assets/stage-deck-plan.md) or the project's existing
+slide-to-evidence manifest. Notes retain detailed settings and method
 citations; visible slides stay concise. Copy numerical claims from saved results.
 Additional diagnostics require separate analysis scope and the published-method
 gate. A completed early stage does not complete a later mechanism phase; monthly
@@ -28,3 +29,11 @@ model contrasts do not by themselves establish causal origin or propagation.
 An incomplete/method-blocked stage does not trigger a completed-results deck.
 An explicitly requested progress presentation may show verified work and blockers
 while retaining the incomplete status and marking what was not run.
+
+## Bind the deck review
+
+Identify the deck revision or hash, resolved template and version, and the
+stage or evidence artifact versions reviewed. Record the evidence check, visual
+inspection, package check and renderer separately. Recheck the affected slides
+when evidence, claim wording or the export changes. Link the record from the
+existing stage log.
