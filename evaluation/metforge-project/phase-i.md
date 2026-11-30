@@ -14,6 +14,8 @@ The longitudinal comparison examines question quality, hypothesis insight and ne
 
 ## Baxter verification · 2026-11-30
 
+These checks describe the original Project refactor before model diagnostics moved into Analysis. The later five-skill build was also used in a [public paired run](readme-comparison/README.md).
+
 - **Structure and installation.** Ten validator tests passed on both Python 3.6.8 and 3.11.15. The standalone Project copy resolved 21 runtime links and passed the skill entry check. A temporary Codex installation matched across all six skills after a fast-forward update. The checked diff covers Project, the standard, evaluation and both READMEs. The other five skills and release `VERSION` match the baseline.
 - **Controlled behavior.** On Codex CLI 0.169.1 with `gpt-6.2-sol` and matching permissions, manual scoring gave the baseline 11 passes and one partial pass and the initial Phase I (`00e1df1`) 12 passes. The baseline was already effective at stopping diagnostics and resuming a parked branch. Phase I made review scope explicit and distinguished a negative moisture anomaly from ongoing moistening when proposing physical alternatives.
 - **Longitudinal behavior.** Both versions completed an independent initial design review and the six-stage replay using archived research. Phase I proposed a tighter paired test after new evidence and carried the design/evidence version and reopening condition into the saved record. Both stopped at the supported descriptive conclusion and retained open mechanism questions. Read-only recovery used the saved files. Source hashes matched.
