@@ -1,4 +1,4 @@
 interface:
   display_name: "MetForge Project"
-  short_description: "Develop research questions, project cores, and logs"
-  default_prompt: "Use $metforge-project to develop or resume my research project through focused questions, then maintain a concise proj.md and an evidence-based log.md."
+  short_description: "Refine research questions, compare evidence, and keep logs"
+  default_prompt: "Use $metforge-project to recover my research intent, discuss the most useful question and its competing explanations, and maintain proj.md and log.md at agreed checkpoints."

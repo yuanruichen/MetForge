@@ -53,7 +53,7 @@ skill_names() {
 }
 
 verify() {
-  status=0
+  local status=0
   while IFS= read -r name; do
     if [ ! -d "$DST/$name" ]; then
       printf 'MISSING  %s\n' "$name"
@@ -64,13 +64,34 @@ verify() {
       printf 'DIFF     %s\n' "$name"
       status=1
     fi
-  done < <(skill_names)
+  done <<< "$names"
   return "$status"
 }
 
+names="$(skill_names)"
+manifest="$DST/$MANIFEST_NAME"
+obsolete_skills() {
+  [ -f "$manifest" ] || return 0
+  while IFS= read -r old_name; do
+    [[ "$old_name" =~ ^metforge-[a-z0-9-]+$ ]] || continue
+    [ -d "$DST/$old_name" ] || continue
+    if ! grep -Fxq -- "$old_name" <<< "$names"; then
+      printf '%s\n' "$old_name"
+    fi
+  done < "$manifest"
+}
+obsolete="$(obsolete_skills)"
+
 if [ "$CHECK_ONLY" -eq 1 ]; then
-  verify
-  exit $?
+  status=0
+  verify || status=1
+  if [ -n "$obsolete" ]; then
+    while IFS= read -r old_name; do
+      printf 'OBSOLETE %s (use --prune)\n' "$old_name"
+    done <<< "$obsolete"
+    status=1
+  fi
+  exit "$status"
 fi
 
 mkdir -p "$DST"
@@ -80,23 +101,25 @@ while IFS= read -r name; do
   mkdir -p "$DST/$name"
   rsync -a --delete "$SRC/$name/" "$DST/$name/"
   printf 'INSTALLED %s\n' "$name"
-done < <(skill_names)
+done <<< "$names"
 
-manifest="$DST/$MANIFEST_NAME"
-if [ "$PRUNE" -eq 1 ] && [ -f "$manifest" ]; then
+if [ -n "$obsolete" ]; then
   while IFS= read -r old_name; do
-    case "$old_name" in ""|\#*) continue ;; esac
-    case "$old_name" in metforge-*) ;; *) continue ;; esac
-    if ! skill_names | grep -Fxq "$old_name" && [ -d "$DST/$old_name" ]; then
-      rm -rf "$DST/$old_name"
+    if [ "$PRUNE" -eq 1 ]; then
+      rm -rf -- "$DST/$old_name"
       printf 'PRUNED    %s\n' "$old_name"
+    else
+      printf 'RETAINED  %s (use --prune)\n' "$old_name"
     fi
-  done < "$manifest"
+  done <<< "$obsolete"
 fi
 
 {
   printf '# Managed by MetForge\n'
-  skill_names
+  printf '%s\n' "$names"
+  if [ "$PRUNE" -eq 0 ] && [ -n "$obsolete" ]; then
+    printf '%s\n' "$obsolete"
+  fi
 } > "$manifest"
 
 verify

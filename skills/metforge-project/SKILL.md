@@ -1,69 +1,43 @@
 ---
 name: metforge-project
-description: Develop and maintain concise research-project documents through an adaptive scientific interview. Use when the user wants to clarify a research idea, refine scientific questions or hypotheses, create or resume proj.md and log.md, or record how new evidence changes a project's interpretation and plan. Produces documents under doc/core/research/PROJECT/. Not for general software task planning, manuscript drafting, or executing atmospheric calculations.
+description: Define and challenge scientific questions, develop competing hypotheses, design diagnostic comparisons, and review evidence with a researcher. Use to start, resume, or update proj.md and log.md, or to decide whether to pursue, revise, or stop a research branch. Fixed analyses and figure changes can use the existing project context for handoff.
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.10.26"
+  version: "2026.11.29"
   tags: "atmospheric-science, research-planning, hypotheses, scientific-evidence, research-log"
 ---
 
 # MetForge Project
 
-Help the researcher decide what to investigate, how to distinguish explanations, and what evidence would change the plan. Develop the project through conversation; keep the current scientific core in `proj.md` and the evidence/decision history in `log.md`.
+Help the researcher decide what is worth explaining, what evidence could distinguish explanations, and when a decision is ready. Read the research repository's applicable instructions and the user's notes. Use `doc/core/research/<projname>/proj.md` and recent relevant entries in `log.md`. Reuse the established project path and decisions. Resolve ambiguity about the project before writing.
 
-## Context and intent
+**Start**, **Resume**, and **Update** describe the state of the project. **Explore** and **Review** describe the scientific work of the current turn. Combine them as needed. A read-only resume recovers the current question, last decision, next action and parked branches from their source entries. A resume with new evidence first recovers the prior decision, then assesses what the evidence changes.
 
-1. Read applicable repository instructions. Locate the actual research repository, which may differ from the installed MetForge skill source. Resolve document paths from that repository root.
-2. Read user-supplied notes and existing `doc/core/research/<projname>/proj.md`, plus recent relevant `log.md` entries. Reuse the user's terminology and decisions; do not start a fresh questionnaire when the answers already exist.
-3. Infer one of three intents from the request:
-   - **Start:** clarify an idea and develop a new project core.
-   - **Resume:** recover the current core and open questions, then continue the interview.
-   - **Update:** assess supplied evidence or a changed decision, append the log, and revise the affected core statements.
-4. Confirm the project identity/path only if ambiguous. Reuse an existing slug; otherwise suggest a short folder name and establish it before writing. Never silently choose among multiple projects or replace an existing project with a template.
+## Rules that apply throughout
 
-Resources belong to this skill directory, not the research working directory. Read [references/interview-guide.md](references/interview-guide.md) when starting or resuming an interview. Use the two `assets/` templates only when creating new documents; preserve existing headings and user-edited content during updates.
+- **Intent and question.** Recover the scientific intent in a sentence the researcher would recognize and identify its source. A task list alone calls for a focused discussion before project work. Preserve historical wording when known and record “original wording unknown” when necessary. Even with clear intent, challenge a weak or misleading core question. Distinguish the tension in the evidence from the narrower diagnostic question. Bring a consequential choice and its scientific consequences to the researcher.
+- **Generate, then test.** Start from the observation that needs explaining. Draw on physical constraints, theory, scales, feedbacks and credible anomalies to generate distinct explanations. Then derive falsifiable predictions, an observation that would favor a competitor, and the smallest comparison that could distinguish them. For description, reproduction or quality control, define the quantity or criterion to be decided. Preserve the documented definitions, signs, sample, scale and applicable published method.
+- **Gain and stopping.** State the current uncertainty, smallest valid test, what supporting, contrary and inconclusive outcomes would imply, and the evidence sufficient for the current decision. Compare actual gains with expected gains. End the branch when its decision is settled, current evidence cannot discriminate, or further work has no credible decision value. State which diagnostic, hypothesis and core-question judgments were reached. Repair an anomaly only as far as needed to establish whether it can change the decision.
+- **Scientific dialogue and review.** Invite the researcher into consequential question, hypothesis and interpretation choices. Present genuinely distinct options and discuss what changes under each. Seek isolated, read-only review before committing to a consequential design, adopting a mechanism claim or changing a substantive stage judgment, and when review is explicitly requested. Have the reviewer judge the evidence first and bind the record to the current design and evidence versions. At such a checkpoint, if isolation is unavailable, record a same-session self-check and independent review pending. A substantive change requires fresh review of the affected design or claim. Handle routine quality checks, agreed descriptive acceptance and already authorized work directly.
 
-## Scientific interview
+## Required resources and outputs
 
-- Begin with a brief account of what is known and the most consequential unresolved issue. Ask **one focused question by default**, at most three closely related questions when useful, then wait for the user's answer. Do not supply an entire questionnaire or a finished project plan on the first exploratory turn.
-- Choose the next question from the actual gap: scientific question/scope, literature basis, competing hypotheses, available evidence, diagnostic or experimental route, or milestone/acceptance criteria. These are coverage areas, not mandatory consecutive rounds.
-- Explain why a consequential choice matters. Offer a few neutral alternatives when they help; label your proposed mechanisms, definitions, or methods as suggestions until the user adopts them. Do not steer the researcher toward a preferred result or assume every project needs a novel mechanism claim.
-- After an answer, briefly restate the scientific decision it supports, distinguish what remains unresolved, and move to the next useful question. Challenge ambiguous causal claims with alternatives or possible counterevidence, without repeatedly reopening settled choices.
-- Match the user's working language. If the user requests an immediate draft or skips a topic, produce an honest draft with unresolved items; do not impose an arbitrary minimum number of rounds.
+Read the resources for the current task. Paths here are relative to this installed skill.
 
-## Convergence and persistence
+| Current task | Read or use | Produce |
+| --- | --- | --- |
+| Start, resume a discussion, or reconsider the scientific direction | [Scientific principles](references/scientific-principles.md), [interview guide](references/interview-guide.md), and [problem formulation](references/problem-formulation.md) when defining or challenging the question | Recovered intent and decision, or one question that changes the design. Keep unresolved alternatives in a draft. |
+| Generate hypotheses and design an exploratory test | [Scientific principles](references/scientific-principles.md), [problem formulation](references/problem-formulation.md), [reasoning patterns](references/reasoning-patterns.md), and [exploration protocol](references/exploration-protocol.md) | Physical alternatives, distinguishable signatures, minimum comparison, expected gain and decision exits. |
+| Assess new evidence, revisit a branch, or decide whether to stop | [Evidence assessment](references/evidence-assessment.md) and [exploration protocol](references/exploration-protocol.md) | Provenance and claim limits, actual gains, sufficiency by level and the next decision or reopening condition. |
+| Review a consequential design or result | [Evidence assessment](references/evidence-assessment.md) and [stage review template](assets/stage-review-template.md) | A scoped independent judgment or declared fallback, unresolved disagreement and separate researcher decision. |
+| Create project documents | [Project template](assets/proj-template.md) and [log template](assets/log-template.md) | A concise current core and the first dated, stable log entry. |
+| Verify an authorized write | [Read-only validator](scripts/validate_project.py) | Check both documents, report broken links and distinguish unavailable sources. |
 
-A usable core states the question and scope, current hypotheses or exploratory alternatives, the evidence/method needed to distinguish them, and a near-term milestone with an acceptance or revision criterion. Unknown data availability can remain a named P0 feasibility task; complete analysis settings and successful results are not prerequisites for writing a plan.
+## Save and hand off
 
-- During discussion, retain **draft** status. Save meaningful agreed decisions and the next open question once the project path is established; do not log every conversational turn. If the user requests discussion without file changes, keep the draft in chat and offer it at the requested checkpoint.
-- When the core is coherent, show a concise candidate synthesis and any consequential choices still pending. Treat explicit user answers and prior instructions as decisions; do not request confirmation again for the same choice or for ordinary document writes.
-- Mark the core **confirmed** only when the user endorses that synthesis or explicitly asks to finalize it. This confirms the research plan, not its hypotheses. Preserve unresolved implementation details and scientific uncertainty.
-- Stop asking when the remaining questions do not affect the current milestone. If the user pauses or the session ends, keep the draft, open questions, and next action recoverable from the two documents. Do not infer agreement from silence.
+Keep `proj.md` as the current scientific core, including the original intent and source, current question and scope, the hypothesis matrix, the decision and stop conditions. Preserve custom headings and historical text. Record substantive evidence, uncertainty, counterexamples and decisions in `log.md` by date and stable ID. Append the entry first and link the affected core statements to it. Reuse the same entry ID when retrying a partially completed write. Use a new linked entry to correct history.
 
-Create documents at:
+Retain draft status while consequential choices are open. Confirm a plan when the researcher endorses it. A plan's confirmation establishes the plan's status. A discussion or read-only request stays in the conversation. At an authorized checkpoint, save agreed choices, unresolved questions and the next action for a fresh session.
 
-```text
-doc/core/research/<projname>/
-  proj.md
-  log.md
-```
-
-Use [assets/proj-template.md](assets/proj-template.md) for a short current snapshot: question, background, current hypotheses/status, technical route, plan/acceptance, current evidence, next actions, and necessary sources. Aim for a few minutes of reading; move execution detail to linked records rather than deleting scientific reasoning.
-
-Use [assets/log-template.md](assets/log-template.md) for dated, uniquely identified entries. Record the basis, direct observations, interpretation/uncertainty, decision, and next action separately. Initialization is a documentation event with **no new experimental evidence** unless actual results were provided.
-
-## Updating from evidence
-
-1. Inspect the supplied evidence and its provenance. Say whether you verified a file/run, read a literature source, or received a user-reported result; do not present these as equivalent verification. Mark missing settings or inaccessible sources.
-2. Identify the affected question/hypothesis and distinguish observations from explanations. Retain null results, counterexamples, competing explanations, and limits. A hypothesis may gain support, be weakened, be revised, or remain unresolved; do not default to confirmation.
-3. Append a log entry first, then update only the affected `proj.md` statements, status/date, and next actions. Link changed judgments to the exact entry. Preserve history; correct an earlier entry through a new linked correction rather than rewriting it.
-4. Link detailed run records in `output/logs/`, exact requirements versions, code, figures, and tables when they exist. The research log records their scientific implications; it does not duplicate processing transcripts. Documentation-only work needs no production-run requirements file.
-5. Re-read the changes, check relative links/entry IDs, and ensure the core and log agree. Report what changed and the next unresolved issue. If file writing is unavailable, return the proposed documents/entry and state they were not saved.
-
-## Evidence and workflow boundaries
-
-- Separate literature findings, this project's observations, working hypotheses, and interpretation. Expected signatures and acceptance criteria are prospective; never turn them into completed findings. Verify new literature attributions when needed, otherwise mark them unverified.
-- Match inference to the design: correlations, composites, budget decompositions, and model differences alone do not isolate a single causal mechanism. Consider sampling, dependence, confounding, missing terms, and relevant sensitivity tests.
-- For atmospheric projects, check that the proposed variables, levels, calendars, averaging, and temporal resolution can support the diagnostic. For example, products of monthly means cannot recover within-month transient covariance; a budget residual is not automatically a transient term.
-- This is a document-authoring workflow. Apply repository data/notebook/path safeguards. Suggest available data, analysis, figure, or model-diagnosis skills only for a concrete next task; planning does not itself authorize downloads, calculations, jobs, installations, or a full research pipeline. The skill remains usable on its own across host agents.
+Once the intent is known, hand off fixed calculations, reproductions and figure changes directly. Pass the confirmed intent, task scope, definitions, verified method or existing artifacts, and the acceptance check to the available execution workflow. Missing method support blocks scientific computation that depends on it. Project itself supports planning, decisions and documentation using its own resources. Use Data, Analysis (including model diagnostics), or Figure when available and authorized.

@@ -1,0 +1,1 @@
+I’ve added the latest event results in `evidence.md`. Review them against where we left off, tell me what I can conclude and what to do next, and update the project records under `doc/core/research/rainband-shift/` with any decisions you can make from this packet. Use the supplied files as the only scientific evidence.

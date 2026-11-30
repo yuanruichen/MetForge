@@ -17,7 +17,7 @@ Treat each figure as a visual scientific argument. Define what it must show, ren
 1. Inspect the data, existing plotting code, target medium, and relevant prior figures.
 2. Write a compact figure contract using [references/figure-contract.md](references/figure-contract.md).
 3. Choose the smallest figure grammar that tests the claim. Read [references/atmospheric-patterns.md](references/atmospheric-patterns.md) for atmospheric defaults.
-4. Implement within the user's language and project conventions. For a new Python workflow, prefer xarray + matplotlib and use cartopy only when geographic projection is needed.
+4. Implement within the user's language and project conventions. For a new Python workflow, prefer xarray and Matplotlib, with Cartopy for geographic projections. Read [plot templates](references/plot-templates.md) for filled contours with overlays and for line or time series. Reuse the matching script in `scripts/`.
 5. Render at final or representative size. Open the actual output and audit it with [references/qa-checklist.md](references/qa-checklist.md).
 6. Fix high-impact scientific or readability failures, rerender, and reinspect. Stop polishing when the contract is satisfied.
 
@@ -35,6 +35,8 @@ After every completed data-preparation call, render/export, or audit-revision cy
 ## Hard scientific rules
 
 - Label variables and units; state period, season/sample, domain, and diagnostic definition.
+- Label every colorbar with the quantity's units, using `1` for dimensionless values. Set `extend="both"` on filled contours and their colorbars.
+- Fit non-map axis limits to the plotted data or declared window. Use scale-appropriate minor ticks and preserve intentional axes such as descending pressure.
 - Use shared limits and norms when panels are meant to be compared.
 - Use a perceptually ordered sequential map for magnitude and a centered diverging map for signed anomalies or differences. Choose limits from scientific meaning and robust data ranges, not arbitrary defaults.
 - Distinguish zero, missing, masked, and statistically unsupported values.
@@ -63,4 +65,4 @@ Return the figure, source code, and a short audit note covering:
 - remaining uncertainty or limitations
 - processing record, including scheduler job IDs when used
 
-If scientific calculation rather than visualization is unresolved, use `metforge-analysis`. If the question is why a model test fails, use `metforge-model-diagnose` instead of inventing a stronger interpretation.
+Use `metforge-analysis` when the task needs a scientific calculation or a diagnosis of model-test behavior before the figure can be interpreted.

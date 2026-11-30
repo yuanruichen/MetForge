@@ -1,0 +1,7 @@
+**Close the descriptive check.** In all eight matched events, the rainfall maximum shifted 3–5° south under both registered masks. Every event met D001’s threshold of at least 2° south. That establishes robustness to the two mask choices within this sample. [Evidence packet](../../input/evidence.md)
+
+**Keep both explanations open.** The precipitation tracker shows four apparent continuities, two cases of northern decay followed by southern onset, and two gaps. The tracker and masks use the same precipitation field, leaving disturbance identity unresolved. Another composite of that field would leave the same ambiguity. Keep the downstream rainfall-impact branch parked.
+
+**Next, check wind or vorticity coverage over the frozen event windows.** If the fields can resolve circulation between the two rainfall maxima, I propose starting with events 04 and 07. Both shifted 5° under mask A and 4° under mask B, but their tracker labels differ. A coherent circulation track linking the maxima would favor motion of one disturbance. Northern circulation that weakens or stays north, followed by separate southern development under adequate coverage, would favor redevelopment. Extend to the other six events only if the pilot can distinguish those sequences.
+
+I updated the project record and appended D002. The two-event pilot remains a draft for discussion. I checked the packet against the registered criterion and verified the document links. Independent result review remains pending. [Project record](proj.md) · [D002 log entry](log.md#d002)

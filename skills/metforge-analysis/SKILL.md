@@ -1,20 +1,43 @@
 ---
 name: metforge-analysis
-description: Reproduce published atmospheric-science analysis methods or make small, documented adaptations for climate indices, meteorological diagnostics, trends, filters, EOF/PCA, regression, correlation, composites, bootstrap, and significance tests. Verify method provenance before computation; search the literature if needed, and stop with a blocker if no applicable method is established. Prefer validated implementations after selecting the method. Not for diagnosing numerical-model failures; use metforge-model-diagnose.
+description: Analyze atmospheric fields with published methods for indices, meteorological diagnostics, trends, filtering, EOF/PCA, regression, composites, and uncertainty. Diagnose atmospheric-model and dynamical-core tests for balance, conservation, convergence, error growth, and solver or MPI sensitivity. Verify the published method or numerical reference that matches the question, and review decision-relevant evidence in open exploration.
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.10.28"
+  version: "2026.11.29"
   tags: "atmospheric-science, climate-science, scientific-computing, metpy, xarray, statistics"
 ---
 
 # MetForge Analysis
 
-Turn atmospheric data into a traceable, literature-grounded scientific diagnostic. Make the published method, its applicability, any minor adaptations, sampling assumptions, units, execution mode, and validation visible.
+Produce traceable atmospheric diagnostics and numerical model assessments. Establish the method or reference, the comparison it supports, and the acceptance criterion.
+
+## Choose the analysis route
+
+- **Scientific diagnostics of atmospheric fields.** Follow the published-method gate and analysis workflow below for indices, budgets, statistics and physical interpretation from observations, reanalysis or simulations.
+- **Model and dynamical-core verification.** Read [Model diagnostics](references/model-diagnostics.md) for a documented benchmark, balance or conservation check, convergence test, or investigation of numerical failure. Use the common execution and processing record below. Return the test reference, controlled comparison, evidence and smallest next test.
+- **Mixed requests.** Apply each route to the claim it supports. For example, an analytic transport benchmark can establish numerical convergence under its test conditions. Diagnosing physical feedback from the same model output also requires a published method suited to the feedback question.
+
+## Fixed execution or open exploration
+
+- **Fixed execution:** Run the specified diagnostic or rerun through validation.
+  Do not add a preliminary scientific review to a fixed task unless requested.
+- **Open exploration:** Recover the current question, scope and researcher
+  decisions from the supplied context or project files. Before running the
+  smallest decision-relevant batch, name the alternatives, expected signatures,
+  and what different or inconclusive outcomes would mean for the next action.
+  If an unresolved choice changes the scientific target, ask one focused
+  question rather than inventing a criterion. Routine validation and troubleshooting
+  within scope do not require another decision.
+- Read [scientific-review.md](references/scientific-review.md) for the first
+  decision-relevant result batch or when the researcher requests a review.
+  Use review before turning exploratory output into a scientific conclusion
+  or pursuing a new direction. Do not infer permission for an unapproved branch
+  from a recommendation. This is separate from method provenance.
 
 ## Published-method gate
 
-Before a scientific calculation, read [references/method-provenance.md](references/method-provenance.md). Identify a published method that matches the scientific question and intended interpretation, and inspect its actual methods, equations, or authoritative definition.
+Before a scientific diagnostic of atmospheric fields, read [references/method-provenance.md](references/method-provenance.md). Identify a published method that matches the scientific question and intended interpretation, and inspect its actual methods, equations, or authoritative definition.
 
 - Reproduce that method, or make only small, explicitly justified adaptations that preserve its definition, assumptions, and interpretation.
 - If project references do not establish a suitable method, search the scientific literature before designing or running the diagnostic.
@@ -24,9 +47,9 @@ Before a scientific calculation, read [references/method-provenance.md](referenc
 Metadata inspection and feasibility checks may proceed while a method is unresolved; scientific diagnostic calculations and their result figures may not.
 
 
-## Analysis contract
+## Scientific diagnostic contract
 
-Before computing, establish:
+Before computing a scientific field diagnostic, establish:
 
 - scientific quantity or hypothesis
 - published method and exact section/equation/page or authoritative definition, with DOI or stable primary-source link
@@ -39,7 +62,7 @@ Before computing, establish:
 
 Do not silently choose among competing index definitions. For a named index, recover the authoritative definition and identify any required reference EOFs, climatology, or external coefficients.
 
-## Computation workflow
+## Scientific computation workflow
 
 1. Read existing project decisions and references; inspect files, coordinates, units, calendar, chunking, missing values, and existing code for feasibility.
 2. Complete the published-method gate and method record. Search the literature if the project references are insufficient. Stop and report the blocker if no applicable method is established.
@@ -64,7 +87,7 @@ template). Pass the stage report, final figure/table manifests, exact methods
 and sampling, numerical findings, counterexamples, uncertainty and next test.
 Keep slide claims within the verified analysis; the deck adds no new evidence.
 
-This handoff occurs at a results milestone, not after every compute call. Honor
+This handoff occurs at an accepted results milestone, not after every compute call or preliminary review. Resolve or explicitly surface material review issues first. Honor
 the user's opt-out, pause, narrower task or requested output format. A blocked
 method or unfinished stage does not trigger a completed-results deck. If
 `metforge-ppt` is unavailable, report that limitation and return the evidence
@@ -88,7 +111,7 @@ package; do not claim a deck was generated or install tools without authority.
 Before running code, inspect the current environment: available CPUs and memory, data volume and chunking, expected runtime, whether `sbatch`/Slurm is available, whether the session is already inside a Slurm job, and existing project conventions.
 
 - Run directly for metadata inspection, subset validation, literature-grounded interactive checks, and calculations that fit safely within the current session.
-- Use Slurm or the site's scheduler for expensive multi-file calculations, parameter sweeps, memory-heavy operations, or work that should not run on a login node.
+- Use Slurm or the site's scheduler for expensive multi-file calculations, model integrations, parameter sweeps, memory-heavy operations, or work that should not run on a login node.
 - Do not invent account, partition, walltime, or module settings. Infer them from existing scripts/configuration or request the missing value.
 - For submitted work, capture the job script, job ID, resources, environment activation, stdout/stderr paths, and terminal status.
 
@@ -96,4 +119,6 @@ After every concrete compute call or completed batch stage, append a record to t
 
 ## Handoff
 
-Return the published-method record, any minor adaptations, calculation definition, code or script, outputs, validation evidence, statistical caveats, and processing record. If method-blocked, return the question, search record, closest sources and why they are insufficient, what evidence would unblock the work, and which calculations were not run. Do not turn missing methodology into a physical null result or bypass the gate through plotting/reporting. Use `metforge-figure` only when a visual result is needed and `metforge-model-diagnose` only when the question concerns model failure or numerical behavior.
+For scientific diagnostics, return the published-method record, any minor adaptations, calculation definition, code or script, outputs, validation evidence, statistical caveats, and processing record. If method-blocked, return the question, search record, closest sources and why they are insufficient, what evidence would unblock the work, and which calculations were not run. Do not turn missing methodology into a physical null result or bypass the gate through plotting/reporting.
+
+For model verification, use the evidence and decision format in [Model diagnostics](references/model-diagnostics.md). Use `metforge-figure` when a visual result is needed.
