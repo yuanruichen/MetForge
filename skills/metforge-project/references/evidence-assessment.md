@@ -10,6 +10,8 @@ Assess what changes for each relevant hypothesis or decision. Preserve a verifie
 
 Use a design review before a consequential investment or commitment to an experimental design. Give the reviewer the actual question, current evidence, distinct candidate explanations, planned comparison, and predeclared decision exits. List material that remains unavailable. Use a result review before adopting an important mechanism claim or stage decision. Include actual results, methods and provenance, counterexamples, missing evidence and the declared criteria.
 
+Apply routine validity checks and agreed descriptive criteria within their existing scope. Record a review status when a checkpoint is triggered or requested. A supported descriptive result, a peripheral display issue, or a parked branch can be handled directly when the decision follows the agreed criteria.
+
 Use a separate read-only reviewer context when the host and current authorization allow it. Start with the evidence packet and omit the executor's favored interpretation and discussion. Ask the reviewer to record the strongest supported judgment, strongest still viable alternative, and the evidence or design correction that would change the decision. Once recorded, compare that judgment with the executor's proposal. Preserve material disagreement and present consequential choices to the researcher.
 
 When isolation is unavailable or a reviewer did not respond, record a same-session self-check if performed and leave independent review pending. An isolated design review supports only the design it examined. A result review requires obtained evidence and its own record.
