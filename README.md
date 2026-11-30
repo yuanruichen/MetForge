@@ -1,10 +1,14 @@
 # MetForge
 
-MetForge gives atmospheric scientists reusable AI skills for scientific questions, hypotheses, and evidence.
+<p align="center">
+  <img src="docs/assets/metforge_title_clean_vector.svg" alt="MetForge — Atmospheric Science Skills" width="860">
+</p>
 
-Studies find that AI ideas can lose their edge in experiments and that research agents still miss many scientific coding tasks. [Si et al.](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
+<p align="center">
+  English · <a href="README_ZH.md">简体中文</a>
+</p>
 
-South Pacific rainbands reflect interactions across scales. In MetForge, researchers help decide what to explain, which hypotheses to test, and what the evidence supports. [Matthews (2012)](https://doi.org/10.1002/qj.1870)
+MetForge is a collection of AI-agent skills for atmospheric science research, designed to support the development and evaluation of scientific explanations. Empirical studies show that AI-generated research ideas can lose their initial advantage in novelty after experimental testing and that research agents still struggle to implement scientific analyses reliably. These findings inform a workflow in which researchers work with agents to formulate questions, design tests that distinguish competing hypotheses, and judge which conclusions the evidence supports. [Si et al.](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
 
 ## News
 
@@ -30,4 +34,4 @@ Two fresh Codex runs reviewed the same synthetic rainband case. Both accepted th
 
 The Project run chose a pair with equal shifts and different tracker labels, then set a condition for expanding the test. [Prompt, full responses, and saved project records](evaluation/metforge-project/readme-comparison/)
 
-[简体中文](README_ZH.md) · [Installation and updates](docs/installation.md) · [All five skills](skills/) · [Phase I evaluation](evaluation/metforge-project/phase-i.md)
+[Installation and updates](docs/installation.md) · [All five skills](skills/) · [Phase I evaluation](evaluation/metforge-project/phase-i.md)
