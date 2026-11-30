@@ -5,8 +5,9 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MultipleLocator
 
-from plot_style import FIGURE_STYLE, SERIES_COLORS, quantity_label, save_figure
+from plot_style import FIGURE_STYLE, SERIES_COLORS, format_cartesian_axes, quantity_label, save_figure
 
 
 def draw_series(ax, x, y, *, bounds=None, band_alpha=0.15, **line_kwargs):
@@ -43,11 +44,13 @@ def main():
                 bounds=(curve - spread, curve + spread),
             )
         draw_series(ax, lag, (first + second) / 2, label="Mean", color="black", linewidth=1.8)
+        ax.xaxis.set_major_locator(MultipleLocator(5))
+        ax.yaxis.set_major_locator(MultipleLocator(0.5))
+        format_cartesian_axes(ax, x_minor=1, y_minor=0.25)
         ax.axvline(0, color="0.55", linewidth=0.7, linestyle=":")
         ax.axhline(0, color="0.35", linewidth=0.7)
         ax.set(
             xlabel="Lag [days]", ylabel=quantity_label("Illustrative anomaly", r"mm day$^{-1}$"),
-            xlim=(-15, 15),
         )
         ax.set_title("Example series with supplied intervals", loc="left")
         ax.legend(loc="upper left", ncol=2)

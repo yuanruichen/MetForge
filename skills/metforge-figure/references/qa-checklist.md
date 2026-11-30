@@ -19,6 +19,7 @@ Audit the actual exported image or document, not only plotting code.
 - Sequential/diverging/cyclic color semantics match the variable.
 - Color limits do not conceal scientifically important values.
 - Map seams, coordinate reversals, terrain masks, and projection artifacts are absent.
+- Non-map axis limits match the plotted sample or declared window, including series intervals. Minor ticks fit the scale and do not obscure the labels.
 
 ## Reproducibility
 

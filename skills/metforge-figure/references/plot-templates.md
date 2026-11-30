@@ -18,6 +18,12 @@ Use the same level boundaries and normalization on panels that share a colorbar.
 
 Use matching colors and line styles for the same product or component across panels. Use thinner member curves, matching translucent intervals and a heavier black mean line when those elements are present. Mark a scientifically meaningful origin or zero line explicitly. Preserve missing values and label both axes with the actual quantities and units. Select date or lag ticks to match how the samples were defined.
 
+## Non-map axes
+
+- On an ordinary contour panel, the filled field sets the plot extent. Overlays can have their own grids within that view. For a section, use the sampled pressure range and set the descending axis explicitly.
+- For a series, call `format_cartesian_axes(ax)` after all curves and intervals and before adding reference lines. This uses the plotted time or lag range and includes the interval bounds on the y-axis with small visual headroom. For a specified window, select the matching data and pass `xlim` or `ylim` as needed. Set major ticks before finalizing the view.
+- Pass a physical minor spacing such as `x_minor=1` day or `y_minor=50` hPa when the plot calls for it. Default numeric axes use a midpoint between major ticks, including uneven fixed major ticks. Date axes use a date-aware locator. Log axes and already configured minor locators retain their own spacing. You can also supply an explicit Matplotlib locator.
+
 Copy the templates and shared style file together when adapting them in a notebook. From the installed skill directory, the following render three examples with the current Matplotlib environment. The map version also uses Cartopy.
 
 ```bash

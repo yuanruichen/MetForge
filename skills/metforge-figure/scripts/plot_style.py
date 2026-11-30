@@ -1,6 +1,12 @@
-"""Shared labels, typography, and PNG/PDF export for the plot templates."""
+"""Shared axes, labels, typography, and PNG/PDF export for the plot templates."""
 
 from pathlib import Path
+
+from matplotlib.dates import AutoDateLocator, DateLocator
+from matplotlib.ticker import (
+    AutoMinorLocator, FixedLocator, LinearLocator, Locator, MaxNLocator,
+    MultipleLocator, NullLocator,
+)
 
 
 DPI = 300
@@ -31,6 +37,39 @@ def quantity_label(name, units):
     if not isinstance(units, str) or not units.strip():
         raise ValueError("Supply the plotted quantity's units, or '1' if dimensionless.")
     return f"{name.strip()} [{units.strip()}]"
+
+
+def _set_minor_locator(axis, spacing):
+    if spacing is not None:
+        locator = spacing if isinstance(spacing, Locator) else MultipleLocator(spacing)
+        axis.set_minor_locator(locator)
+        return
+    if axis.get_scale() != "linear" or not isinstance(axis.get_minor_locator(), NullLocator):
+        return
+
+    major = axis.get_major_locator()
+    if isinstance(major, DateLocator):
+        axis.set_minor_locator(AutoDateLocator(tz=major.tz, minticks=8, maxticks=18))
+    elif isinstance(major, FixedLocator):
+        ticks = sorted(set(major()))
+        axis.set_minor_locator(FixedLocator([(a + b) / 2 for a, b in zip(ticks, ticks[1:])]))
+    elif isinstance(major, (LinearLocator, MaxNLocator, MultipleLocator)):
+        axis.set_minor_locator(AutoMinorLocator(2))
+
+
+def format_cartesian_axes(
+    ax, *, xlim=None, ylim=None, x_minor=None, y_minor=None, y_margin=0.05,
+):
+    """Fit plotted data and set minor ticks on ordinary, non-map axes.
+
+    Set major ticks and plot the data and intervals first. A minor spacing is
+    a number in axis units or an explicit Matplotlib Locator.
+    """
+    ax.margins(x=0, y=y_margin)
+    ax.set_xlim(ax.get_xlim() if xlim is None else xlim)
+    ax.set_ylim(ax.get_ylim() if ylim is None else ylim)
+    _set_minor_locator(ax.xaxis, x_minor)
+    _set_minor_locator(ax.yaxis, y_minor)
 
 
 def save_figure(fig, stem, *, dpi=DPI):

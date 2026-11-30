@@ -8,11 +8,13 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.dates import AutoDateLocator, date2num
+from matplotlib.ticker import LogLocator, MultipleLocator
 
 SCRIPTS = Path(__file__).resolve().parents[3] / "skills" / "metforge-figure" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from contourf_template import add_colorbar, draw_contour_panel
-from plot_style import save_figure
+from plot_style import format_cartesian_axes, save_figure
 from series_template import draw_series
 
 
@@ -61,6 +63,48 @@ class PlotTemplateTests(unittest.TestCase):
         self.assertEqual(list(lines.levels), [-3, 0, 1])
         self.assertIsNone(arrows)
 
+    def test_pressure_contours_use_shaded_extent_and_preserve_axis_direction(self):
+        pressure = np.array([200, 400, 600, 800, 1000])
+        self.ax.invert_yaxis()
+        large_x = np.linspace(-1, 6, self.x.size)
+        large_pressure = np.linspace(100, 1100, pressure.size)
+        draw_contour_panel(
+            self.ax, self.x, pressure, self.field, levels=[-1, 2, 5], cmap="viridis",
+            contour=(large_x, large_pressure, self.field), contour_levels=[0, 2, 4],
+        )
+        self.assertEqual(self.ax.get_xlim(), (0.0, 4.0))
+        self.assertEqual(self.ax.get_ylim(), (1000.0, 200.0))
+        self.ax.yaxis.set_major_locator(MultipleLocator(200))
+        format_cartesian_axes(self.ax, x_minor=0.5, y_minor=50)
+        self.assertIn(450.0, self.ax.get_yticks(minor=True))
+        self.assertEqual(self.ax.get_ylim(), (1000.0, 200.0))
+
+    def test_nonmap_series_extent_includes_all_curves_and_bands(self):
+        draw_series(self.ax, [0, 2, 4], [3, 5, 6],
+                    bounds=([2, 4, 5], [4, 7, 8]))
+        draw_series(self.ax, [1, 3, 6], [5, 7, 9],
+                    bounds=([3, 6, 7], [6, 8, 11]))
+        self.ax.set_xticks([0, 3, 6, 9])
+        format_cartesian_axes(self.ax)
+        self.assertEqual(self.ax.get_xlim(), (0.0, 6.0))
+        y_view = self.ax.get_ylim()
+        self.assertLessEqual(y_view[0], 2)
+        self.assertGreaterEqual(y_view[1], 11)
+        self.ax.axvline(-10)
+        self.ax.axhline(0)
+        self.assertEqual(self.ax.get_xlim(), (0.0, 6.0))
+        self.assertEqual(self.ax.get_ylim(), y_view)
+
+    def test_irregular_major_ticks_and_log_minor_spacing(self):
+        draw_series(self.ax, [0, 1, 3], [1, 10, 100])
+        self.ax.set_xticks([0, 1, 3])
+        self.ax.set_yscale("log")
+        log_minor = self.ax.yaxis.get_minor_locator()
+        format_cartesian_axes(self.ax)
+        np.testing.assert_array_equal(self.ax.get_xticks(minor=True), [0.5, 2.0])
+        self.assertIsInstance(log_minor, LogLocator)
+        self.assertIs(self.ax.yaxis.get_minor_locator(), log_minor)
+
     def test_tight_export_includes_long_colorbar_label(self):
         self.fig.set_size_inches(4.5, 2.0)
         self.fig.subplots_adjust(right=0.70)
@@ -92,3 +136,6 @@ class PlotTemplateTests(unittest.TestCase):
         np.testing.assert_equal(line.get_ydata(), values)
         self.assertEqual(len(self.ax.collections), 1)
         self.assertEqual(len(self.ax.collections[0].get_paths()), 2)
+        format_cartesian_axes(self.ax)
+        np.testing.assert_array_equal(self.ax.get_xlim(), date2num(dates[[0, -1]]))
+        self.assertIsInstance(self.ax.xaxis.get_minor_locator(), AutoDateLocator)

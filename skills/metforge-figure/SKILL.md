@@ -36,6 +36,7 @@ After every completed data-preparation call, render/export, or audit-revision cy
 
 - Label variables and units; state period, season/sample, domain, and diagnostic definition.
 - Label every colorbar with the quantity's units, using `1` for dimensionless values. Set `extend="both"` on filled contours and their colorbars.
+- Fit non-map axis limits to the plotted data or declared window. Use scale-appropriate minor ticks and preserve intentional axes such as descending pressure.
 - Use shared limits and norms when panels are meant to be compared.
 - Use a perceptually ordered sequential map for magnitude and a centered diverging map for signed anomalies or differences. Choose limits from scientific meaning and robust data ranges, not arbitrary defaults.
 - Distinguish zero, missing, masked, and statistically unsupported values.

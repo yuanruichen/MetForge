@@ -5,8 +5,9 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MultipleLocator
 
-from plot_style import FIGURE_STYLE, quantity_label, save_figure
+from plot_style import FIGURE_STYLE, format_cartesian_axes, quantity_label, save_figure
 
 
 def draw_contour_panel(
@@ -21,6 +22,10 @@ def draw_contour_panel(
     filled = ax.contourf(
         x, y, field, levels=levels, cmap=cmap, norm=norm, extend="both", **coords
     )
+    # On ordinary axes the shaded field sets the panel domain.
+    limits = None
+    if ax.name == "rectilinear" and transform is None:
+        limits = ax.get_xlim(), ax.get_ylim()
 
     lines = None
     if contour_levels is not None:
@@ -36,6 +41,8 @@ def draw_contour_panel(
         options.update(quiver_kwargs or {})
         options.update(coords)
         arrows = ax.quiver(*vectors, **options)
+    if limits is not None:
+        format_cartesian_axes(ax, xlim=limits[0], ylim=limits[1], y_margin=0)
     return filled, lines, arrows
 
 
@@ -76,23 +83,28 @@ def main():
 
     transform = None
     subplot_kw = {}
+    x_axis = np.linspace(-15, 15, lon.size)
+    y_axis = np.linspace(200, 1000, lat.size)
+    titles = ("(a) Reference section", "(b) Perturbed section")
     if args.map:
         import cartopy.crs as ccrs
         from cartopy.mpl.ticker import LatitudeFormatter, LongitudeFormatter
 
         transform = ccrs.PlateCarree()
         subplot_kw = {"projection": ccrs.PlateCarree(central_longitude=180)}
+        x_axis, y_axis = lon, lat
+        titles = ("(a) With vectors", "(b) Contours only")
 
     with plt.rc_context(FIGURE_STYLE):
         fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.4), subplot_kw=subplot_kw)
         fig.subplots_adjust(left=0.08, right=0.86, bottom=0.19, top=0.88, wspace=0.35)
         for index, (ax, values) in enumerate(zip(axes, (field, 0.8 * field + 0.5))):
             filled, _, arrows = draw_contour_panel(
-                ax, lon, lat, values, levels=fill_levels, cmap="RdBu_r",
-                contour=(lon, lat, overlay), contour_levels=line_levels, transform=transform,
-                vectors=vectors if index == 0 else None, quiver_kwargs={"scale": 28},
+                ax, x_axis, y_axis, values, levels=fill_levels, cmap="RdBu_r",
+                contour=(x_axis, y_axis, overlay), contour_levels=line_levels, transform=transform,
+                vectors=vectors if args.map and index == 0 else None, quiver_kwargs={"scale": 28},
             )
-            ax.set_title(("(a) With vectors", "(b) Contours only")[index], loc="left")
+            ax.set_title(titles[index], loc="left")
             if args.map:
                 ax.set_extent([lon[0], lon[-1], lat[0], lat[-1]], crs=transform)
                 ax.set_xticks(xticks, crs=transform)
@@ -100,10 +112,13 @@ def main():
                 ax.xaxis.set_major_formatter(LongitudeFormatter())
                 ax.yaxis.set_major_formatter(LatitudeFormatter())
             else:
-                ax.set(xticks=xticks, yticks=yticks, xlabel="Longitude [°E]")
-                ax.set_aspect("equal", adjustable="box")
+                ax.set_xlabel("Lag [days]")
                 if index == 0:
-                    ax.set_ylabel("Latitude [°N]")
+                    ax.set_ylabel("Pressure [hPa]")
+                ax.xaxis.set_major_locator(MultipleLocator(5))
+                ax.yaxis.set_major_locator(MultipleLocator(200))
+                ax.invert_yaxis()
+                format_cartesian_axes(ax, x_minor=1, y_minor=50, y_margin=0)
             if arrows is not None:
                 ax.quiverkey(
                     arrows, 0.74, 1.12, 2.0, r"2 m s$^{-1}$", labelpos="E",
@@ -113,8 +128,9 @@ def main():
         panel_box = axes[-1].get_position()
         cax = fig.add_axes([0.90, panel_box.y0, 0.018, panel_box.height])
         add_colorbar(
-            fig, filled, cax=cax, name="Anomaly",
-            units=r"mm day$^{-1}$", ticks=[-3, -2, -1, 0, 1, 2, 3],
+            fig, filled, cax=cax, name="Anomaly" if args.map else "Humidity anomaly",
+            units=r"mm day$^{-1}$" if args.map else r"g kg$^{-1}$",
+            ticks=[-3, -2, -1, 0, 1, 2, 3],
         )
         stem = "contourf_map_example" if args.map else "contourf_example"
         save_figure(fig, args.output_dir / stem)
