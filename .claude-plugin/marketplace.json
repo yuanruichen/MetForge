@@ -5,7 +5,7 @@
     "url": "https://github.com/yuanruichen"
   },
   "description": "Atmospheric science skills for Claude Code.",
-  "version": "2026.8.10",
+  "version": "2026.12.1",
   "plugins": [
     {
       "name": "metforge",
@@ -15,7 +15,7 @@
         "repo": "yuanruichen/MetForge"
       },
       "description": "Atmospheric science skills for research-project design, data acquisition, scientific analysis, publication-ready figures, stage-result presentations, and model diagnostics.",
-      "version": "2026.8.10",
+      "version": "2026.12.1",
       "author": {
         "name": "Yuanrui Chen",
         "url": "https://github.com/yuanruichen"

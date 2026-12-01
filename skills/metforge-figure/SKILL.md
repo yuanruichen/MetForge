@@ -15,11 +15,17 @@ Treat each figure as a visual scientific argument. Define what it must show, ren
 ## Figure loop
 
 1. Inspect the data, existing plotting code, target medium, and relevant prior figures.
-2. Write a compact figure contract using [references/figure-contract.md](references/figure-contract.md).
-3. Choose the smallest figure grammar that tests the claim. Read [references/atmospheric-patterns.md](references/atmospheric-patterns.md) for atmospheric defaults.
-4. Implement within the user's language and project conventions. For a new Python workflow, prefer xarray and Matplotlib, with Cartopy for geographic projections. Read [plot templates](references/plot-templates.md) for filled contours with overlays and for line or time series. Reuse the matching script in `scripts/`.
-5. Render at final or representative size. Open the actual output and audit it with [references/qa-checklist.md](references/qa-checklist.md).
-6. Fix high-impact scientific or readability failures, rerender, and reinspect. Stop polishing when the contract is satisfied.
+2. Choose the smallest figure layout that answers the question. Bring changes to the scientific comparison, sample or inference to the researcher when the choice is unresolved. Carry out specified revisions directly.
+3. Implement within the user's language and project conventions. For a new Python workflow, prefer xarray and Matplotlib, with Cartopy for geographic projections.
+4. Open the actual export at its final or representative size. Fix material scientific or readability issues and reinspect the result. Stop when the figure contract is satisfied.
+
+## Required resources and outputs
+
+| Current task | Read or use | Produce |
+| --- | --- | --- |
+| Design a figure or change a scientific comparison | [Figure contract guidance](references/figure-contract.md), [copyable contract](assets/figure-contract.yaml), and [atmospheric patterns](references/atmospheric-patterns.md) | Claim, evidence per panel, comparison conditions and export acceptance criteria. |
+| Create or revise a plot | [Plot templates and layout conventions](references/plot-templates.md), including the matching script for Python work | Export and rebuild source that preserve the agreed data and encodings. |
+| Audit an actual export | [Figure QA checklist](references/qa-checklist.md) and [layout conventions](references/plot-templates.md) | Findings tied to the inspected export, visible claim limits and any revised output. |
 
 ## Execution mode and processing record
 
@@ -49,7 +55,7 @@ After every completed data-preparation call, render/export, or audit-revision cy
 
 - Give the most important evidence the largest or earliest panel.
 - Remove panels that repeat the same evidence.
-- Use panel labels, shared legends/colorbars, and deliberate whitespace.
+- Use panel labels and reserve space for data and annotations.
 - Keep text readable at final display size; inspect dense maps after rasterization.
 - Prefer PDF/SVG for vector-dominant plots. Use high-resolution PNG/TIFF for raster-heavy maps or image plates; avoid huge vector files containing millions of cells.
 - Save the plotting source and enough data provenance to reproduce the figure.

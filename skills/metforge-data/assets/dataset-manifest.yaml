@@ -1,0 +1,42 @@
+question: ""
+source:
+  provider: ""
+  product: ""
+  version: ""
+  processing_level_or_stream: ""
+  landing_page: ""
+  license_and_citation: ""
+  retrieved_at: ""
+request:
+  variables: []
+  units: []
+  levels: []
+  time_range: ""
+  frequency: ""
+  calendar: ""
+  accumulation_convention: ""
+  domain: []
+  grid: "native"
+  experiment: ""
+  members: []
+format: ""
+request_script_or_payload: ""
+expected:
+  files: 0
+  bytes: 0
+actual:
+  files: 0
+  bytes: 0
+  coverage_gaps: []
+validation:
+  evidence_or_log_id: ""
+  variables: "pending"
+  units: "pending"
+  coordinates: "pending"
+  time: "pending"
+  missing_data: "pending"
+  range: "pending"
+transformations: []
+outputs: []
+processing_record: ""
+notes: ""

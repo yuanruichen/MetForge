@@ -12,7 +12,29 @@ Use these templates when the figure needs a filled-contour panel or a series. Ke
 
 Pass lon/lat coordinates with `transform=ccrs.PlateCarree()` for geographic data, and choose the display projection separately. Set the map extent and ticks explicitly. Add coastlines where they provide geographic context. For Hovmöller and pressure section plots, use ordinary axes and set axis directions explicitly. Specify contour levels and choose an appropriate sequential or centered diverging colormap. You can pass an existing project colormap by object.
 
-Use the same level boundaries and normalization on panels that share a colorbar. Add it with `add_colorbar(fig, filled, name=..., units=..., axes=axes)` or pass a dedicated `cax`. Both the filled contours and the colorbar extend at both ends. Name the plotted units on the bar itself. Use `units="1"` for a dimensionless quantity. A contour field with different quantities needs its own levels and units in the caption or legend. Thin vectors consistently and use one labeled reference arrow per scale. Comparable panels should use the same explicit quiver scale.
+For a contour-line overlay of a different quantity, identify its levels and units in the caption or legend. Thin vectors consistently and use one labeled reference arrow per scale. Comparable panels should use the same explicit quiver scale.
+
+## Colorbars
+
+Share a colorbar when a common scale is scientifically meaningful and the panels use the same units, level boundaries, normalization, and colormap. Consider separate bars for different shaded variables or distinct plotting ranges. Give each bar the plotted quantity and its units, using `units="1"` for a dimensionless field. Use `extend="both"` on filled contours and their colorbars.
+
+Use `add_colorbar(fig, filled, name=..., units=..., axes=axes)` for a group with one scale. For a fixed layout, size and position a dedicated `cax` from its panel or panel group's final bounds. Align a vertical bar beside the panel or a horizontal bar below it, with room for ticks and units. In this two-panel example, `temp_filled` and `rain_filled` are drawn using their own levels and colormaps.
+
+```python
+fig.subplots_adjust(right=0.86, wspace=0.75)
+fig.canvas.draw()
+for ax, filled, name, units in (
+    (axes[0], temp_filled, "Temperature anomaly", "K"),
+    (axes[1], rain_filled, "Precipitation rate", r"mm day$^{-1}$"),
+):
+    bounds = ax.get_position()
+    cax = fig.add_axes([bounds.x1 + 0.012, bounds.y0, 0.014, bounds.height])
+    add_colorbar(fig, filled, name=name, units=units, cax=cax)
+```
+
+## Legends
+
+Keep every legend wholly inside its subplot. Use `ax.legend()` with an interior location that leaves the key data visible. For example, use `ax.legend(loc="upper left", ncol=2)` when that corner has room for a compact two-column legend. If one legend serves several comparable panels, place it inside a suitable panel and make its scope clear.
 
 ## Series
 

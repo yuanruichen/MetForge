@@ -12,11 +12,15 @@ metadata:
 
 Produce traceable atmospheric diagnostics and numerical model assessments. Establish the method or reference, the comparison it supports, and the acceptance criterion.
 
-## Choose the analysis route
+## Required resources and outputs
 
-- **Scientific diagnostics of atmospheric fields.** Follow the published-method gate and analysis workflow below for indices, budgets, statistics and physical interpretation from observations, reanalysis or simulations.
-- **Model and dynamical-core verification.** Read [Model diagnostics](references/model-diagnostics.md) for a documented benchmark, balance or conservation check, convergence test, or investigation of numerical failure. Use the common execution and processing record below. Return the test reference, controlled comparison, evidence and smallest next test.
-- **Mixed requests.** Apply each route to the claim it supports. For example, an analytic transport benchmark can establish numerical convergence under its test conditions. Diagnosing physical feedback from the same model output also requires a published method suited to the feedback question.
+| Current task | Read or use | Produce |
+| --- | --- | --- |
+| Design or run a scientific field diagnostic | [Published-method provenance](references/method-provenance.md), [diagnostic record template](assets/scientific-diagnostic-record.md), and the relevant guide for [indices and diagnostics](references/indices-and-diagnostics.md), [trends and filtering](references/trends-and-filtering.md), or [statistical methods](references/statistical-methods.md) | Verified method and scope, diagnostic outputs with validation, or a method-blocked record. |
+| Verify a model or diagnose a numerical test | [Model diagnostics](references/model-diagnostics.md) and its metric or benchmark references as applicable | Test reference, controlled comparison, measured evidence, classification and smallest next test when needed. |
+| Review decision-relevant exploratory evidence | [Scientific review](references/scientific-review.md) | Evidence-based judgment, viable alternatives, claim limits and the current decision, tied to the reviewed method and evidence. |
+
+For mixed requests, apply each route to the claim it supports. An analytic transport benchmark can establish numerical convergence under its test conditions. Diagnosing physical feedback from the same fields requires a published method suited to the feedback question.
 
 ## Fixed execution or open exploration
 
@@ -49,16 +53,7 @@ Metadata inspection and feasibility checks may proceed while a method is unresol
 
 ## Scientific diagnostic contract
 
-Before computing a scientific field diagnostic, establish:
-
-- scientific quantity or hypothesis
-- published method and exact section/equation/page or authoritative definition, with DOI or stable primary-source link
-- why that method answers this question; permitted interpretation and known limits
-- source settings versus proposed minor adaptations, reasons, and relevant sensitivity checks
-- exact formula and selected implementation; a package function alone is not method provenance
-- variables, units, coordinates, domain, levels, period, season, and baseline
-- weighting, anomaly, standardization, missing-data, and event-selection rules
-- output variables, dimensions, units, metadata, and acceptance checks
+Establish the exact diagnostic, method, applicability and acceptance checks before computing. Use the diagnostic record template or carry its fields in the existing analysis specification.
 
 Do not silently choose among competing index definitions. For a named index, recover the authoritative definition and identify any required reference EOFs, climatology, or external coefficients.
 
@@ -72,7 +67,7 @@ Do not silently choose among competing index definitions. For a named index, rec
    - use SciPy/statsmodels for the documented filters and statistical models
    - use xclim for supported climate indices and xeofs/eofs for EOF analysis
    - use xskillscore or established statistical libraries for supported metrics
-4. Read [references/indices-and-diagnostics.md](references/indices-and-diagnostics.md), [references/trends-and-filtering.md](references/trends-and-filtering.md), or [references/statistical-methods.md](references/statistical-methods.md) as the task requires. Library and numerical checks implement the selected method; they do not authorize a new one.
+4. Use the task's diagnostic guide to implement the selected method. Keep library and numerical checks tied to the verified definition.
 5. Validate the documented method on a small subset or synthetic case with a known result.
 6. Select direct execution or a scheduler using the rules below, then run the smallest valid calculation before scaling out.
 7. Validate dimensions, coordinates, units, numeric ranges, sample counts, missing-data propagation, and at least one independent or limiting-case check.
