@@ -2,7 +2,7 @@
   "name": "metforge",
   "displayName": "MetForge",
   "description": "Atmospheric science skills for research-project design, data acquisition, scientific analysis, publication-ready figures, stage-result presentations, and model diagnostics.",
-  "version": "2026.8.10",
+  "version": "2026.12.1",
   "author": {
     "name": "Yuanrui Chen",
     "url": "https://github.com/yuanruichen"
