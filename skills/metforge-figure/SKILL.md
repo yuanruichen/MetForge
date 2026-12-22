@@ -4,7 +4,7 @@ description: Design, create, revise, and audit atmospheric-science figures. Use 
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.8.10"
+  version: "2026.12.22"
   tags: "atmospheric-science, scientific-visualization, matplotlib, cartopy"
 ---
 
@@ -12,26 +12,28 @@ metadata:
 
 Treat each figure as a visual scientific argument. Define what it must show, render it with the user's existing stack when possible, and inspect the exported result before delivery.
 
+**Scientific acceptance comes first.** Apply the [scientific check](references/qa-checklist.md) before any visual score, including an external figure audit. Reject a panel that loses the evidence required by the agreed question. If required evidence is missing or replaced, reject the delivery. Stop scoring and explain the specific scientific repair. No number of extra plots or layout points can override this decision.
+
 ## Figure loop
 
-1. Inspect the data, existing plotting code, target medium, and relevant prior figures.
-2. Choose the smallest figure layout that answers the question. Bring changes to the scientific comparison, sample or inference to the researcher when the choice is unresolved. Carry out specified revisions directly.
+1. Recover the approved output plan and its scope. For any new scientific design, [search online and inspect the precedent](references/figure-contract.md). Present the minimum panel sketch, reproduction/adaptation/custom rationale and checks to the researcher.
+2. Wait for explicit agreement on this plan and permission to run before writing plotting code, preparing data or rendering even a pilot. Reuse prior approval for unchanged work. Read-only audits and requested cosmetic fixes to existing figures can proceed within scope.
 3. Implement within the user's language and project conventions. For a new Python workflow, prefer xarray and Matplotlib, with Cartopy for geographic projections.
-4. Open the actual export at its final or representative size. Fix material scientific or readability issues and reinspect the result. Stop when the figure contract is satisfied.
+4. Open the export at final size. [Audit every panel](references/qa-checklist.md) against the approved version, correct in-scope defects and reinspect. Discuss substantive changes first. Stop at the agreed set.
 
 ## Required resources and outputs
 
 | Current task | Read or use | Produce |
 | --- | --- | --- |
-| Design a figure or change a scientific comparison | [Figure contract guidance](references/figure-contract.md), [copyable contract](assets/figure-contract.yaml), and [atmospheric patterns](references/atmospheric-patterns.md) | Claim, evidence per panel, comparison conditions and export acceptance criteria. |
+| Design a figure or change a scientific comparison | [Figure contract guidance](references/figure-contract.md), [copyable contract](assets/figure-contract.yaml), and [atmospheric patterns](references/atmospheric-patterns.md) | Draft plan, checked precedent, panel sketch and acceptance criteria for discussion. |
 | Create or revise a plot | [Plot templates and layout conventions](references/plot-templates.md), including the matching script for Python work | Export and rebuild source that preserve the agreed data and encodings. |
-| Audit an actual export | [Figure QA checklist](references/qa-checklist.md) and [layout conventions](references/plot-templates.md) | Findings tied to the inspected export, visible claim limits and any revised output. |
+| Audit an actual export | [Figure QA checklist](references/qa-checklist.md) first, then [layout conventions](references/plot-templates.md) after scientific acceptance | Scientific verdict and evidence for each panel and the set. Only passing work proceeds to visual review. |
 
 ## Execution mode and processing record
 
 Before rendering, inspect data size, memory needs, expected runtime, available CPUs, whether `sbatch`/Slurm is available, whether the session is already inside a Slurm job, and existing project conventions.
 
-- Render directly for ordinary figures and small validation subsets that fit safely in the current session.
+- After authorization, render locally when the approved work fits safely in the current session.
 - Use Slurm or the site's scheduler when figure preparation requires large aggregations, many files, ensemble processing, high-resolution rasterization, or work unsuitable for a login node.
 - Do not guess scheduler account, partition, walltime, modules, or paths. Reuse validated project configuration.
 - For submitted work, capture the job script, job ID, resources, environment, stdout/stderr paths, and terminal status.
@@ -65,7 +67,7 @@ After every completed data-preparation call, render/export, or audit-revision cy
 Return the figure, source code, and a short audit note covering:
 
 - conclusion the figure supports
-- panel-to-evidence mapping
+- approved version and panel-by-panel verdicts, deviations and unresolved checks
 - transformations and statistical overlays
 - visual checks performed on the exported file
 - remaining uncertainty or limitations

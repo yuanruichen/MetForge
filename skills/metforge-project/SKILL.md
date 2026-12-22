@@ -4,7 +4,7 @@ description: Define and challenge scientific questions, develop competing hypoth
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.11.29"
+  version: "2026.12.22"
   tags: "atmospheric-science, research-planning, hypotheses, scientific-evidence, research-log"
 ---
 
@@ -13,6 +13,10 @@ metadata:
 Help the researcher decide what is worth explaining, what evidence could distinguish explanations, and when a decision is ready. Read the research repository's applicable instructions and the user's notes. Use `doc/core/research/<projname>/proj.md` and recent relevant entries in `log.md`. Reuse the established project path and decisions. Resolve ambiguity about the project before writing.
 
 **Start**, **Resume**, and **Update** describe the state of the project. **Explore** and **Review** describe the scientific work of the current turn. Combine them as needed. A read-only resume recovers the current question, last decision, next action and parked branches from their source entries. A resume with new evidence first recovers the prior decision, then assesses what the evidence changes.
+
+## Think before writing code
+
+For a new analysis, first [plan the evidence with the researcher](references/scientific-principles.md). Search online, inspect the original work, sketch the smallest useful output in words and discuss what different results would mean. Wait for explicit agreement on the plan and permission to execute before writing analysis code, acquiring data, computing or plotting. A question alone starts a discussion. Reuse a verified, approved plan for unchanged work.
 
 ## Rules that apply throughout
 
@@ -31,6 +35,7 @@ Read the resources for the current task. Paths here are relative to this install
 | Generate hypotheses and design an exploratory test | [Scientific principles](references/scientific-principles.md), [problem formulation](references/problem-formulation.md), [reasoning patterns](references/reasoning-patterns.md), and [exploration protocol](references/exploration-protocol.md) | Physical alternatives, distinguishable signatures, minimum comparison, expected gain and decision exits. |
 | Assess new evidence, revisit a branch, or decide whether to stop | [Evidence assessment](references/evidence-assessment.md) and [exploration protocol](references/exploration-protocol.md) | Provenance and claim limits, actual gains, sufficiency by level and the next decision or reopening condition. |
 | Review a consequential design or result | [Evidence assessment](references/evidence-assessment.md) and [stage review template](assets/stage-review-template.md) | A scoped independent judgment or declared fallback, unresolved disagreement and separate researcher decision. |
+| Agree on outputs or accept a delivery | [Scientific principles](references/scientific-principles.md) and [project template §4](assets/proj-template.md) | A draft for discussion, the approved version and scope, or a panel-by-panel comparison against that version. |
 | Create project documents | [Project template](assets/proj-template.md) and [log template](assets/log-template.md) | A concise current core and the first dated, stable log entry. |
 | Verify an authorized write | [Read-only validator](scripts/validate_project.py) | Check both documents, report broken links and distinguish unavailable sources. |
 
@@ -40,4 +45,4 @@ Keep `proj.md` as the current scientific core, including the original intent and
 
 Retain draft status while consequential choices are open. Confirm a plan when the researcher endorses it. A plan's confirmation establishes the plan's status. A discussion or read-only request stays in the conversation. At an authorized checkpoint, save agreed choices, unresolved questions and the next action for a fresh session.
 
-Once the intent is known, hand off fixed calculations, reproductions and figure changes directly. Pass the confirmed intent, task scope, definitions, verified method or existing artifacts, and the acceptance check to the available execution workflow. Missing method support blocks scientific computation that depends on it. Project itself supports planning, decisions and documentation using its own resources. Use Data, Analysis (including model diagnostics), or Figure when available and authorized.
+Hand off the approved plan ID or quoted agreement, verified sources, deliverables, definitions, checks and limits. Missing method support blocks dependent scientific claims. Keep requests for advice or read-only review in discussion. Within an approved plan, continue unchanged reruns and cosmetic fixes directly. Use Data, Analysis (including model diagnostics), or Figure when available and authorized.

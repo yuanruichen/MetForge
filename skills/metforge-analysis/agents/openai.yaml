@@ -1,4 +1,4 @@
 interface:
   display_name: "MetForge Analysis"
   short_description: "Atmospheric analysis and numerical-model diagnostics"
-  default_prompt: "Use $metforge-analysis to match this task to a published scientific method or a documented numerical benchmark, then run the smallest valid check."
+  default_prompt: "Use $metforge-analysis to check original sources online and discuss a minimal diagnostic, planned output and acceptance criteria with me before execution."

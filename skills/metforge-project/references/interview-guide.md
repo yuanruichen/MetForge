@@ -4,7 +4,7 @@ Read this guide for exploratory or resumed planning. First recover existing deci
 
 ## Recover the starting point
 
-Start from the user's notes and project documents. Recover the scientific intent and its source, the stated question, adopted decisions, the evidence supplied, and the next unresolved choice. When the task is a fixed calculation or an exact figure change and the intent is known, pass through the existing scope and method. An exploratory discussion can challenge an unclear or weak question without reopening settled intake.
+Start from the user's notes and project documents. Recover the scientific intent and its source, the stated question, adopted decisions, the evidence supplied, and the next unresolved choice. For a fixed calculation or figure change, verify that the existing agreement covers the output and execution. Otherwise discuss the [proposed evidence](scientific-principles.md) first. Preserve settled choices.
 
 For an idea with no materials, begin with the phenomenon or uncertainty the researcher wants to explain. Do not require results, a paper thesis, a target journal, or an originality claim before research can be planned.
 

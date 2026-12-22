@@ -1,9 +1,29 @@
+plan:
+  id_and_version: ""
+  status: draft
+  researcher_agreement_and_execution_reference: ""
+  question: ""
+  planned_figure_ids: []
+  layout: ""
+  cost_and_stop_condition: ""
+precedent:
+  search_and_access: ""
+  authors_year_url_figure_and_method: ""
+  design: ""  # reproduction | adaptation | custom
+  departures_rationale_and_limits: ""
+  validation_and_failure_conditions: ""
 core_claim: ""
 comparison: ""
 audience: ""
 panels:
   - id: a
+    figure_id: ""
+    axes_and_units: ""
+    competing_signatures_and_inconclusive_case: ""
+    acceptance_checks: []
     evidence_role: ""
+    relationship_the_view_must_preserve: ""
+    what_would_make_this_panel_inadequate: ""
     data: ""
     data_version_or_log_id: ""
     encoding: ""
@@ -26,3 +46,15 @@ export:
   acceptance_checks: []
   reviewed_export_or_log_id: ""
 risks: []
+# Fill separately after rendering. Preserve the agreed plan above.
+audit:
+  approved_version: ""
+  panel_results: []  # figure/panel ID, artifact, check, observed value, deviation, verdict
+  missing_or_extra: []
+  scientific_verdict: HOLD  # REJECT | HOLD | PASS
+  decisive_evidence_or_gap: ""
+  smallest_repair: ""
+  visual_review: skipped  # only after scientific PASS
+  visual_score: null
+  delivery_status: pending
+  scientific_interpretation: ""

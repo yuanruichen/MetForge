@@ -4,7 +4,7 @@ description: Summarize a completed atmospheric-research analysis stage as an edi
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.10.28"
+  version: "2026.12.22"
   tags: "atmospheric-science, research-presentation, powerpoint, stage-results"
 ---
 
@@ -14,6 +14,8 @@ Turn verified stage results into a concise scientific argument. Default to the
 user's locally registered academic template. A newer user template or explicit
 format request takes precedence. Keep user attachments private within the
 authorized task.
+
+Match scientific panels to the approved output plan and the reviewed artifact versions. Flag substitutions, omissions and extra analyses. Keep unverified items out of completed-result claims. If a new scientific figure is needed, discuss the missing evidence and proposed design before any new analysis.
 
 ## Required resources and outputs
 

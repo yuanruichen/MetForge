@@ -4,13 +4,15 @@ description: Acquire and prepare atmospheric, climate, and Earth-system datasets
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.8.10"
+  version: "2026.12.22"
   tags: "atmospheric-science, climate-data, meteorology, xarray"
 ---
 
 # MetForge Data
 
 Obtain the smallest scientifically sufficient dataset, preserve the source product, and leave an auditable path from request to local files.
+
+For a new scientific analysis, recover the discussed output plan, source verification and authorization before writing acquisition code, downloading even a sample or preprocessing. If missing, inspect metadata and online sources, explain how the proposed data would support each output, and wait for the researcher's agreement. Reuse authorization for unchanged requests within scope.
 
 ## Workflow
 

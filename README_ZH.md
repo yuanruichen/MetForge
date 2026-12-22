@@ -10,6 +10,8 @@
 
 MetForge 是一组面向大气科学研究的 AI 智能体技能，旨在支持科学解释的提出与检验。实证研究表明，AI 生成的研究构想在实验检验后可能失去初评中的新颖性优势，科研智能体也仍难以稳定完成科学编程任务。基于这些发现，MetForge 让研究者与智能体共同界定科学问题、设计能够区分竞争假说的检验，并判断证据能够支持哪些结论。 [Si 等](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
 
+**先想清楚，再动笔。** AI 联网核读原文和图件，说明复现谁的哪幅图、改了什么，或为何需要自定义分析。研究者与 AI 逐面板商定要区分的解释、图样和验收标准后再执行。审核先看科学性。丢失关键证据的图直接退回，可靠的反例和零结果同样有价值。[图件方案示例](skills/metforge-figure/references/figure-contract.md)
+
 ## News
 
 - **Project** 新增竞争假说设计、绑定方案和证据版本的科学审查，以及跨会话接续研究决策。 [Project](skills/metforge-project/SKILL.md)

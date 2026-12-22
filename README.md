@@ -10,6 +10,8 @@
 
 MetForge is a collection of AI-agent skills for atmospheric science research, designed to support the development and evaluation of scientific explanations. Empirical studies show that AI-generated research ideas can lose their initial advantage in novelty after experimental testing and that research agents still struggle to implement scientific analyses reliably. These findings inform a workflow in which researchers work with agents to formulate questions, design tests that distinguish competing hypotheses, and judge which conclusions the evidence supports. [Si et al.](https://arxiv.org/abs/2506.20803) · [ScienceAgentBench](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html)
 
+**Design the evidence before writing code.** The agent searches online, checks the original figure and method, and explains what it would reproduce, adapt or design anew. Researcher and agent agree on the comparisons, panels and acceptance criteria before execution. Reviewers reject figures that lose essential evidence before scoring presentation. A valid null or contrary result can fully satisfy the plan. [Worked figure plan](skills/metforge-figure/references/figure-contract.md)
+
 ## News
 
 - **Project** adds competing-hypothesis design, review tied to a specific design and evidence version, and research decisions that carry across chats. [Project](skills/metforge-project/SKILL.md)

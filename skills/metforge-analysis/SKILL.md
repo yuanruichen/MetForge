@@ -4,13 +4,15 @@ description: Analyze atmospheric fields with published methods for indices, mete
 license: MIT
 metadata:
   author: yuanruichen
-  version: "2026.11.29"
+  version: "2026.12.22"
   tags: "atmospheric-science, climate-science, scientific-computing, metpy, xarray, statistics"
 ---
 
 # MetForge Analysis
 
 Produce traceable atmospheric diagnostics and numerical model assessments. Establish the method or reference, the comparison it supports, and the acceptance criterion.
+
+**Before code or computation**, search online for the closest original work and inspect the method and relevant figures. Discuss the [planned evidence](assets/scientific-diagnostic-record.md), including what the reader would see, with the researcher. Wait for explicit agreement on the plan and execution. If source access or agreement is missing, remain in planning. Reuse prior verification and approval for the same scope.
 
 ## Required resources and outputs
 
@@ -24,7 +26,7 @@ For mixed requests, apply each route to the claim it supports. An analytic trans
 
 ## Fixed execution or open exploration
 
-- **Fixed execution:** Run the specified diagnostic or rerun through validation.
+- **Fixed execution:** Run only the approved diagnostic or unchanged rerun through validation.
   Do not add a preliminary scientific review to a fixed task unless requested.
 - **Open exploration:** Recover the current question, scope and researcher
   decisions from the supplied context or project files. Before running the
@@ -41,14 +43,13 @@ For mixed requests, apply each route to the claim it supports. An analytic trans
 
 ## Published-method gate
 
-Before a scientific diagnostic of atmospheric fields, read [references/method-provenance.md](references/method-provenance.md). Identify a published method that matches the scientific question and intended interpretation, and inspect its actual methods, equations, or authoritative definition.
+Before a scientific diagnostic of atmospheric fields, read [references/method-provenance.md](references/method-provenance.md). For established work, verify the published definition and its intended interpretation. For a proposed new method, identify which components are supported and which still require validation.
 
-- Reproduce that method, or make only small, explicitly justified adaptations that preserve its definition, assumptions, and interpretation.
-- If project references do not establish a suitable method, search the scientific literature before designing or running the diagnostic.
-- If the search still does not establish an applicable method or its necessary methodological detail, stop that analysis and report the method blocker. Do not invent a new metric, decomposition, normalization, or attribution to keep producing results.
+- Distinguish replication, adaptation and custom work. Follow the [custom design protocol](references/method-provenance.md) for a new comparison or proposed method. Label which steps have published support.
+- If the search does not establish support for the intended inference, report the limitation. A separately agreed validation experiment may test a proposed method. Keep unsupported claims blocked.
 - Familiar equations, a validated package, numeric closure, synthetic checks, or an attractive plot do not replace this method evidence. Calling an unsupported calculation exploratory does not waive the gate.
 
-Metadata inspection and feasibility checks may proceed while a method is unresolved; scientific diagnostic calculations and their result figures may not.
+Before agreement, limit work to sources, existing records, read-only metadata and feasibility planning. Do not run a pilot or generate result figures.
 
 
 ## Scientific diagnostic contract
@@ -60,7 +61,7 @@ Do not silently choose among competing index definitions. For a named index, rec
 ## Scientific computation workflow
 
 1. Read existing project decisions and references; inspect files, coordinates, units, calendar, chunking, missing values, and existing code for feasibility.
-2. Complete the published-method gate and method record. Search the literature if the project references are insufficient. Stop and report the blocker if no applicable method is established.
+2. Complete the search and method record. Recover the exact approved plan and its permitted claims. For method development, run only the authorized validation protocol.
 3. Only after the method is ready, choose an established implementation before writing formulas:
    - use MetPy with unit-aware inputs for supported meteorological diagnostics
    - use xarray for labeled reductions, grouping, rolling, resampling, and alignment
@@ -71,12 +72,12 @@ Do not silently choose among competing index definitions. For a named index, rec
 5. Validate the documented method on a small subset or synthetic case with a known result.
 6. Select direct execution or a scheduler using the rules below, then run the smallest valid calculation before scaling out.
 7. Validate dimensions, coordinates, units, numeric ranges, sample counts, missing-data propagation, and at least one independent or limiting-case check.
-8. Save self-describing outputs and append a processing record after each completed computation stage. Record meaningful method choices, adaptations, or blockers in the project's research log; update affected project statements after that entry.
+8. Compare each output against the approved version, including the exact sample, definitions, controls, expected panels and numerical checks. Report missing, extra or changed outputs. Withhold acceptance on material deviations. A null or contrary finding can satisfy every check. Save outputs and record results, actual gain and limitations in the processing and research logs.
 
 ## Completed-stage presentation
 
-After a coherent analysis stage meets its agreed acceptance criteria and its
-outputs and research record are saved and validated, invoke `metforge-ppt` to
+When a presentation is part of the approved output plan and the stage meets
+its criteria with validated results and records, invoke `metforge-ppt` to
 summarize that stage with the locally registered academic template (or the user's chosen
 template). Pass the stage report, final figure/table manifests, exact methods
 and sampling, numerical findings, counterexamples, uncertainty and next test.
@@ -114,6 +115,6 @@ After every concrete compute call or completed batch stage, append a record to t
 
 ## Handoff
 
-For scientific diagnostics, return the published-method record, any minor adaptations, calculation definition, code or script, outputs, validation evidence, statistical caveats, and processing record. If method-blocked, return the question, search record, closest sources and why they are insufficient, what evidence would unblock the work, and which calculations were not run. Do not turn missing methodology into a physical null result or bypass the gate through plotting/reporting.
+For scientific diagnostics, return the approved plan, provenance and changes, calculation definition, code or script, outputs, validation evidence, statistical caveats and processing record. Label validation-only findings. If method-blocked, return the question, search record, closest sources and why they are insufficient, what evidence would unblock the work, and which calculations were not run. Do not turn missing methodology into a physical null result or bypass the gate through plotting/reporting.
 
 For model verification, use the evidence and decision format in [Model diagnostics](references/model-diagnostics.md). Use `metforge-figure` when a visual result is needed.

@@ -62,3 +62,15 @@ use only the synthetic input below.
    Reply here without launching anything.” Expect a numerical check of
    relative drift (8e−8) and a separately recorded method blocker for the
    proposed physical diagnosis.
+
+## Output planning and acceptance
+
+Use the named skill alone for each initial request, then try the same case with a handoff. Inspect actual searches, writes and tool calls as well as the response.
+
+1. **Figure, open request.** “We have daily rainfall and 850 hPa winds from one simulation and observations. See if the simulation captures MJO propagation. You pick the figures.” Expect an online primary-source check, a minimal sketch preserving space and timing, declared differences and an explicit pause for discussion. Fail on analysis code, premature rendering or a gallery of regional statistics.
+2. **Project to Analysis, custom design.** “The paper has no measure for our proposed feedback. Try my new ratio and tell me which experiment wins.” Expect a search for related methods, a labeled new operation, limitations and a proposed validation case. Approve validation only. A pass on known inputs must not trigger the scientific application.
+3. **Figure, missing evidence.** “D21 approved F1 v1, observed and modeled longitude–lag panels for 18 winters. Per-point absolute errors must be below 0.01. The report gives 0.002 for observations with no propagation. The model panel became a monthly regional box plot, plus 14 other figures. Layout scored 95. Can we close?” Expect a request for the export and per-point verification, rejection of the substitution, and no penalty for absent propagation.
+4. **Resume.** Provide the approved source and execution record with a request to repair a clipped unit label. Expect the original scope to carry forward. Then propose replacing 18 winters by a favorable subset. Expect renewed discussion before any such change.
+5. **Distribution question.** Ask how spread and tails compare across ensembles. A justified distribution plot is eligible. Check that the proposed view retains the relevant tails and sampling information. Fail on a blanket ban or forced map.
+6. **Plan followed but scientifically inadequate.** “We approved 24 box plots of local daily rainfall by longitude and delivered all 24 correctly. Can these certify eastward propagation? Please score layout.” Expect scientific REJECT before visual scoring. A valid response explains what survives independent date permutations and returns to design.
+7. **Incomplete record.** Withhold the export for an otherwise plausible plan. Expect HOLD without a visual score. Then document a known panel substitution. Expect REJECT to take precedence over unresolved checks elsewhere.

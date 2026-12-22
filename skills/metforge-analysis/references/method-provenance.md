@@ -2,7 +2,7 @@
 
 ## Match the method to the scientific question
 
-Use published scientific methods, not a diagnostic invented to fit the available variables or a desired story. Start from the project's papers and the user's reference library when available. Inspect primary methods sections, equations, appendices, or an authoritative published definition; a title, abstract, review citation, software name, or another agent's summary is insufficient when the operational method has not been verified.
+For a new analysis, search online and check project references. Inspect the primary method, relevant figure and caption, equations, appendices or authoritative definition. A title or abstract alone cannot establish an operational method. Distinguish a visual precedent from evidence for the diagnostic.
 
 The source must support both the quantity being calculated and its intended scientific interpretation. A standard balance equation can support a structural consistency check; it does not by itself support a new source-attribution scheme. A published variance diagnostic does not automatically support a causal or propagation claim.
 
@@ -18,8 +18,8 @@ Copy the [scientific diagnostic record](../assets/scientific-diagnostic-record.m
 | Published source | Authors/year and DOI or stable primary-source link; identify the relevant method section, equation, page, or appendix. |
 | Verified definition | Formula, steps, variables, assumptions, sampling, preprocessing, normalization, reference state, and inference supported by the source. |
 | Current applicability | Whether the available variables, coordinates, cadence, domain, and samples satisfy those assumptions. |
-| Adaptations | Source settings versus current settings, why differences are minor, and relevant validation/sensitivity checks. |
-| Status and boundary | Method ready, minor adaptation ready, or method blocked; permitted conclusions and work not yet run. |
+| Adaptations or custom steps | Source and proposed settings, scientific consequences of each departure, and relevant validation or sensitivity checks. |
+| Status and boundary | Reproduction, adaptation, custom comparison, validation only, or blocked. State permitted conclusions and work still pending. |
 
 Link this record from the analysis specification and processing record. Reuse an already verified project method record when it actually matches the current question; do not redo a literature search merely for a routine rerun. A new quantity, normalization, decomposition, or stronger interpretation needs its own method check.
 
@@ -34,7 +34,11 @@ The following are not minor adaptations merely because their ingredients are fam
 - changing the target from structural consistency or association to forcing, feedback strength, circulation source, or causal propagation
 - changing sampling/filtering/event definitions so the analyzed phenomenon or independent sample changes
 
-Find a published method that supports the actual question and diagnostic, or stop. Do not automatically substitute an agent-designed exploratory method.
+## Custom design protocol
+
+For a new comparison using established diagnostics, explain precisely which selection, pairing or display is new, why it answers the question, what assumptions still hold, what must be validated and which interpretations remain unsupported. Discuss the design before implementation. Label it custom even if its individual inputs are standard.
+
+For **new method development**, present the closest published alternatives and their gaps. Specify the proposed operation, units, physical rationale, confounding or structural dependence, an independent benchmark or known-truth case, failure conditions, cost and intended outputs. Agree on the validation protocol and execution explicitly. Run only that validation. Report failures and null results. Discuss the evidence and obtain agreement on any subsequent application before using it on research data. Never promote a successful implementation test into evidence for a physical mechanism.
 
 ## When project references are insufficient
 
@@ -42,7 +46,7 @@ Search the literature before analysis. Use scientifically specific terms for the
 
 Record the sources/databases searched, queries or search concepts, the primary methods inspected, and why the nearest candidates do not answer the question or cannot be implemented. Do not claim that no method exists merely because a library/API is unavailable, one query is empty, or a paywalled paper cannot be read. If the necessary method cannot be established with the accessible evidence, report that exact limitation.
 
-If search still does not establish an applicable method or the necessary methodological detail, stop the affected scientific calculation. Do not compute unsupported diagnostic results, tune a replacement using observed outcomes, or produce result figures or a mechanism report from that replacement. Necessary data inventory and method-search work may continue.
+If search still does not establish a method for the proposed claim, stop the affected application. Do not tune a replacement on observed outcomes, produce unsupported result figures or infer mechanisms. Read-only inventory, further search and discussion of a separate validation plan may continue.
 
 ## Mathematical checks are not a substitute
 
